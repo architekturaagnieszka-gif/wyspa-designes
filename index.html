@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a6f8a">
+<title>Wyspa Designes</title>
+<meta name="description" content="Wyspa Designes — spokojny plan dnia z kanarkiem na wyspie.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, unhurried — a companion, not a dashboard.
+   IDEA: a postcard from a small Atlantic island; the planner is the postcard's back.
+   PICTURE: full-screen island with Teide, ocean, sun on its daily arc, a canary to tap.
+   COLOUR and TYPE: ocean teal, lilac dusk, canary yellow; Bodoni Moda titles + Jost.
+   LAYOUT: scene fills the phone; the plan rises as a sheet, one calm column. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaff,#15122a);--ink:light-dark(#1d1838,#ece8fb);--mut:light-dark(#6b6688,#a49fc4);
+--line:light-dark(#e6e2f5,#2c2750);--vi:light-dark(#5b3fd0,#b9a6ff);--mint:light-dark(#21877a,#6fd8c6);
+--card:light-dark(#ffffff,#1d1937);--warn:light-dark(#b0406e,#f19ac0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#1f5f78;color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--vi);outline-offset:2px}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 22px) 24px 0;color:#fff;text-shadow:0 1px 12px rgba(20,10,60,.25);pointer-events:none}
+.top h1{font:500 clamp(34px,9vw,48px)/1.05 'Bodoni Moda',serif;margin:0;text-wrap:balance}
+.top p{margin:6px 0 0;font-size:16px;opacity:.9}
+.q{display:block;margin-top:18px;max-width:440px;pointer-events:auto;background:none;border:0;padding:0;text-align:left;color:#fff;text-shadow:inherit}
+.q blockquote{font:italic 400 18px/1.4 Jost,sans-serif;letter-spacing:.01em;margin:0;text-wrap:pretty}
+.q cite{display:block;font-style:normal;font-size:13px;opacity:.88;margin-top:6px}
+.q.fade{opacity:0;transition:opacity .25s}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.chip{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+.mb{display:flex;align-items:center;gap:8px;margin:16px 0 0;font-weight:600;font-size:15px}
+.mb{flex-wrap:wrap;row-gap:0}.mb span.m{font-weight:400;flex-basis:100%;padding-left:17px}
+#pet{position:fixed;left:50%;transform:translateX(-50%);background:none;border:0;padding:0;width:140px;-webkit-tap-highlight-color:transparent}
+#pet svg{display:block;width:100%;height:auto;overflow:visible;animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+#pet:active svg{animation:hop .4s ease}
+#tor{position:fixed;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+.hola{position:absolute;left:62%;top:-26px;font:italic 500 14px Jost,sans-serif;color:#fff;text-shadow:0 1px 6px rgba(20,10,60,.4);opacity:0;animation:hola 12s ease-in-out infinite;white-space:nowrap}
+@keyframes hola{0%,62%,100%{opacity:0;transform:translateY(4px)}68%,88%{opacity:1;transform:none}}
+#tor svg{display:block;width:100%;height:auto;overflow:visible}
+.tw{animation:tw 4s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}
+.shoot{opacity:0;animation:shoot 11s linear infinite;stroke-dasharray:80;stroke-dashoffset:80}.shoot.b{animation-delay:6s;animation-duration:17s}
+@keyframes shoot{0%,93%{opacity:0;stroke-dashoffset:80}95%{opacity:1}100%{opacity:0;stroke-dashoffset:-80}}
+#tor .th{animation:peek 6s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 50%}
+@keyframes peek{0%,70%,100%{transform:translateX(0)}78%,90%{transform:translateX(3px) rotate(-6deg)}}
+body.day #pet svg{animation-duration:1.8s}body.day .wing{animation-duration:2.6s}
+body.night .hearts{animation:none}body.night #pet svg{animation-duration:4.5s}
+.eye{animation:blink 5s infinite;transform-origin:center;transform-box:fill-box}
+.wing{animation:wave 4s ease-in-out infinite;transform-origin:85% 20%;transform-box:fill-box}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}68%,84%{transform:rotate(-28deg)}76%,92%{transform:rotate(-12deg)}}
+.hearts{animation:hearts 7s ease-out infinite;opacity:0}
+@keyframes hearts{0%,55%{opacity:0;transform:translateY(8px)}65%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+#bub{position:fixed;background:rgba(255,255,255,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#1d1838;border-radius:22px 22px 6px 22px;padding:10px 14px;font-size:15px;line-height:1.35;box-shadow:0 8px 24px rgba(30,20,80,.16);pointer-events:none;animation:float 6s ease-in-out infinite}
+#bub small{display:block;color:#5b5680;font-size:13px;margin-top:3px}
+@keyframes float{50%{transform:translateY(-3px)}}
+.wave{animation:drift 14s linear infinite}.wave.b{animation-duration:22s;animation-direction:reverse}
+@keyframes drift{to{transform:translateX(-200px)}}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-1.5deg)}}
+@keyframes hop{40%{transform:translateY(-18px)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.dr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}.dr p{margin:0!important}
+#esb{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 18px;font-style:italic!important;border-radius:20px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.18);color:#fff;font:500 15px Jost,sans-serif;pointer-events:auto;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-shadow:none}
+#es{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 16px);width:min(520px,calc(100% - 24px));transform:translate(-50%,130%);transition:transform .4s cubic-bezier(.2,.8,.2,1);background:var(--bg);color:var(--ink);border-radius:26px;padding:20px 20px 16px;box-shadow:0 16px 50px rgba(20,10,60,.35);z-index:5}
+#es.on{transform:translate(-50%,0)}
+#es .k{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px}
+#es .k button{background:none;border:0;color:var(--mut);min-height:32px;padding:0}
+#es .sp{font:500 clamp(22px,6vw,27px)/1.3 'Bodoni Moda',serif;margin:10px 0 6px;text-wrap:balance}
+#es .src{font-size:13px;color:var(--mut)}
+#es .pl{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:16px}
+#es .pl[hidden]{display:none}
+#es .voc{font-size:13px;color:var(--mut);margin-top:6px}#es .voc b{color:var(--vi);font-weight:600}
+#es .row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#gear{position:fixed;top:calc(env(safe-area-inset-top) + 16px);right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:2}
+#gear svg{width:20px;height:20px}
+.top h1{padding-right:56px}
+#set{position:fixed;left:50%;bottom:0;width:min(600px,100%);height:88svh;transform:translate(-50%,102%);transition:transform .42s cubic-bezier(.2,.8,.2,1);background:var(--bg);border-radius:28px 28px 0 0;box-shadow:0 -12px 40px rgba(20,10,60,.3);display:flex;flex-direction:column;z-index:4}
+body.set #set{transform:translate(-50%,0)}body.set #veil{opacity:1;pointer-events:auto}
+#setb{overflow-y:auto;padding:8px 24px calc(env(safe-area-inset-bottom) + 32px)}
+.inp{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:46px;padding:0 14px;width:100%;margin-top:4px}
+.note .pill,.note .save{margin-top:8px}.note.bd{border-color:#f3b6c8}
+.cal .t{color:#2f6fb3}
+#tu[hidden]{display:none}
+/* sheet */
+#veil{position:fixed;inset:0;background:rgba(20,12,50,.35);opacity:0;pointer-events:none;transition:opacity .3s}
+#sheet{position:fixed;left:50%;bottom:0;width:min(600px,100%);height:88svh;transform:translate(-50%,102%);transition:transform .42s cubic-bezier(.2,.8,.2,1);background:var(--bg);border-radius:28px 28px 0 0;box-shadow:0 -12px 40px rgba(20,10,60,.3);display:flex;flex-direction:column}
+body.open #sheet{transform:translate(-50%,0)}body.open #veil{opacity:1;pointer-events:auto}
+.sh{display:flex;align-items:center;gap:8px;padding:10px 12px 8px 24px;border-bottom:1px solid var(--line)}
+.sh h2{flex:1;margin:0;font:500 clamp(22px,6vw,28px)/1.1 'Bodoni Moda',serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.ib svg{width:20px;height:20px}
+.spin svg{animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+#body{overflow-y:auto;padding:8px 24px calc(env(safe-area-inset-bottom) + 32px);overscroll-behavior:contain}
+h3{font:600 13px/1.2 Jost,sans-serif;color:var(--mut);margin:26px 0 8px;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.t{font:500 22px/1.1 'Bodoni Moda',serif;white-space:nowrap;color:var(--vi);padding-top:2px}
+.t.s{font:500 13px/1.4 Jost,sans-serif;color:var(--mut);padding-top:5px}
+.n{font-weight:500;overflow-wrap:anywhere}
+.m{font-size:13px;color:var(--mut);overflow-wrap:anywhere}
+.m a{color:var(--vi)}
+.acts{display:flex;gap:6px;align-items:center}
+.ck{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--mint);background:transparent;display:grid;place-items:center;color:var(--mint)}
+.ck svg{width:18px;height:18px;opacity:.25}.ck:hover svg{opacity:1}
+.pill{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-size:13px;white-space:nowrap}
+.mail .t{color:var(--mint)}.em{font-weight:400;font-size:13px;color:var(--mut);overflow-wrap:anywhere}.hr{display:block;font:500 13px/1.3 Jost,sans-serif;color:var(--mut);margin-top:3px;letter-spacing:.02em}
+details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
+details>summary h3:after{content:"pokaż";font-weight:500;color:var(--vi)}details[open]>summary h3:after{content:"zwiń"}
+.empty{color:var(--mut);padding:10px 0;font-style:italic}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:16px;font-size:15px}
+.add{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 14px 12px;margin-top:14px}
+.add label{display:block;font-weight:600;font-size:13px;color:var(--mut);margin:0 0 6px 2px}
+.add input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;min-height:46px;padding:0 14px;width:100%}
+.add .when{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.add .when .chips{margin:0}
+.add input[type=time],.add input[type=date]{width:auto;min-height:36px;border-radius:18px;font-size:14px;padding:0 10px}
+.save{margin-left:auto;min-height:44px;padding:0 20px;border-radius:22px;border:0;background:var(--vi);color:#fff;font-weight:600}
+.save:disabled{opacity:.5}
+#addmsg:empty{display:none}#addmsg{margin:10px 2px 0}
+a.ib{color:inherit;text-decoration:none}
+.foot{font-size:13px;color:var(--mut);margin-top:28px;text-align:center}
+.done{opacity:.35;text-decoration:line-through;transition:opacity .4s}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translate(-50%,140%);background:#1d1838;color:#fff;border-radius:22px;padding:10px 12px 10px 18px;display:flex;gap:12px;align-items:center;transition:transform .3s;z-index:9;font-size:15px}
+#toast.on{transform:translate(-50%,0)}#toast button{background:none;border:0;color:#cbbcff;min-height:36px;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="0 0 400 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0"/><stop id="s2" offset="1"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop id="sea1" offset="0" stop-color="#3a95a8"/><stop id="sea2" offset="1" stop-color="#0f4a5e"/></linearGradient>
+<linearGradient id="mt" x1="0" y1="0" x2="1" y2="0"><stop offset=".45" stop-color="#7a6aa8"/><stop offset=".46" stop-color="#5f5190"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+<path id="wv" d="M0 0q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0v30H0z"/>
+</defs>
+<rect width="400" height="700" fill="url(#sky)"/>
+<g id="stars">
+<defs><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<radialGradient id="nb1"><stop offset="0" stop-color="#ff8fd0" stop-opacity=".55"/><stop offset="1" stop-color="#ff8fd0" stop-opacity="0"/></radialGradient>
+<radialGradient id="nb2"><stop offset="0" stop-color="#7fb8ff" stop-opacity=".5"/><stop offset="1" stop-color="#7fb8ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="nb3"><stop offset="0" stop-color="#b48cff" stop-opacity=".55"/><stop offset="1" stop-color="#b48cff" stop-opacity="0"/></radialGradient>
+<linearGradient id="mw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfc6ff" stop-opacity="0"/><stop offset=".5" stop-color="#e9e4ff" stop-opacity=".35"/><stop offset="1" stop-color="#cfc6ff" stop-opacity="0"/></linearGradient></defs>
+<g filter="url(#bl)"><ellipse cx="200" cy="220" rx="300" ry="42" fill="url(#mw)" transform="rotate(-32 200 220)"/>
+<ellipse cx="275" cy="150" rx="70" ry="44" fill="url(#nb1)"/><ellipse cx="320" cy="200" rx="60" ry="50" fill="url(#nb3)"/><ellipse cx="240" cy="190" rx="55" ry="35" fill="url(#nb2)"/>
+<ellipse cx="110" cy="300" rx="55" ry="30" fill="url(#nb3)" opacity=".6"/></g>
+<g id="sf" fill="#fff"></g>
+<path class="shoot" d="M330 60 l-70 40" stroke="url(#mw)" stroke-width="2" stroke-linecap="round"/>
+<path class="shoot b" d="M120 90 l-60 34" stroke="url(#mw)" stroke-width="1.6" stroke-linecap="round"/>
+</g>
+<circle id="sunG" r="70" fill="url(#glow)"/><circle id="sun" r="22" fill="#fff3c4"/><g id="crat" fill="#d6cfbd" opacity="0"><circle cx="-3" cy="-3" r="2.4"/><circle cx="4" cy="2" r="1.6"/><circle cx="-1" cy="5" r="1.1"/></g>
+<path d="M-14 470 Q14 446 52 443 Q92 442 118 470Z" fill="#8a7cb8" opacity=".5"/>
+<path d="M30 470 L168 300 Q200 278 232 300 L380 470Z" fill="url(#mt)"/>
+<path d="M150 322 L168 300 Q200 278 232 300 L252 323 Q236 315 224 328 Q208 314 194 330 Q178 316 150 322Z" fill="#f4f0fb"/>
+<path d="M78 470 L140 392 Q152 380 166 392 L236 470Z" fill="#6c5e9c"/>
+<path d="M142 394 q10-8 22 0" stroke="#5a4d88" stroke-width="2" fill="none"/>
+<path d="M248 470 L280 436 L294 444 L314 420 L330 436 L350 424 L372 446 L392 438 L420 452 L420 470Z" fill="#584b89"/>
+<path d="M40 470 Q70 452 120 456 Q170 448 220 452 Q280 446 330 455 Q380 450 420 460 L420 474 L40 474Z" fill="#4f4383"/>
+<path d="M44 468 Q120 460 200 462 Q300 458 420 466" stroke="#7d71b0" stroke-width="1.4" fill="none" opacity=".6"/>
+<g id="houses" fill="#efe9fb" opacity=".8"></g>
+<g id="lights"><defs><radialGradient id="lg"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs><g id="lgl"></g></g>
+<rect y="466" width="400" height="240" fill="url(#sea)"/>
+<g opacity=".35" fill="#bfeaf0"><use href="#wv" class="wave" y="480"/><use href="#wv" class="wave b" y="520" x="-30" opacity=".6"/></g>
+<ellipse cx="200" cy="640" rx="170" ry="34" fill="#0c3f50" opacity=".5"/>
+<path d="M40 640 Q70 598 200 596 Q330 598 360 640Z" fill="#e9d6bd"/>
+<path d="M40 640 Q70 618 200 616 Q330 618 360 640Z" fill="#d7bf9f"/>
+<ellipse id="shade" cx="236" cy="621" rx="78" ry="9" fill="#9c7f5e" opacity=".5"/>
+<g transform="translate(300 612)"><path d="M0 0 C-4-40 6-80 -6-120" stroke="#7b5b45" stroke-width="7" fill="none" stroke-linecap="round"/>
+<g fill="#2f8a6f"><path d="M-6-120 q-40-10-62 18 q30-12 62-18z"/><path d="M-6-120 q40-14 64 10 q-34-8-64-10z"/><path d="M-6-120 q-20-36-54-36 q30 10 54 36z"/><path d="M-6-120 q16-38 52-40 q-30 14-52 40z"/><path d="M-6-120 q-4 30-30 50 q12-26 30-50z" fill="#24705a"/></g></g>
+
+</svg>
+
+<button id="gear" aria-label="Ustawienia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></button>
+<div class="top"><h1 id="hi" lang="es">Buenos días</h1><p id="date"></p>
+<button class="q" id="q" aria-label="Myśl na dziś — dotknij, by zobaczyć kolejną"><blockquote id="qt"></blockquote><cite id="qa"></cite></button></div>
+<div id="bub">Chwileczkę, zbieram Twój dzień…<small>dotknij mnie</small></div>
+<button id="pet" aria-label="Pokaż plan dnia">
+<svg viewBox="0 0 120 110">
+<ellipse cx="60" cy="104" rx="34" ry="5" fill="#0c3f50" opacity=".25"/>
+<path d="M18 66 L2 78 L22 76Z" fill="#d9a91f"/>
+<ellipse cx="58" cy="66" rx="40" ry="34" fill="#f6cf3a"/>
+<ellipse cx="64" cy="78" rx="26" ry="20" fill="#fbe58a"/>
+<path class="wing" d="M30 58 q14-10 30 2 q-8 22-30 14z" fill="#e2b326"/>
+<circle cx="78" cy="38" r="24" fill="#f6cf3a"/>
+<path d="M70 18 q4-12 12-10 q-2 6-4 10z" fill="#e2b326"/>
+<circle cx="88" cy="47" r="6" fill="#f59ab0" opacity=".85"/>
+<g class="eye"><circle cx="84" cy="36" r="4.4" fill="#1d1838"/><circle cx="85.7" cy="34.3" r="1.6" fill="#fff"/><circle cx="82.6" cy="37.8" r=".7" fill="#fff" opacity=".7"/></g>
+<path d="M98 38.5 L112 42.5 L98 46.5Z" fill="#f0a046"/><path d="M98 46.5 q3 2.6 7 .6" fill="none" stroke="#c9803a" stroke-width="1.6" stroke-linecap="round"/>
+<g class="hearts" fill="#f37ea0"><path d="M100 14c-2-4-8-2-6 2l6 6 6-6c2-4-4-6-6-2z"/><path d="M112 4c-1.4-2.8-5.6-1.4-4.2 1.4l4.2 4.2 4.2-4.2c1.4-2.8-2.8-4.2-4.2-1.4z" opacity=".7"/></g>
+<path d="M50 98 v6 m-4 0 h8 M68 98 v6 m-4 0 h8" stroke="#c9803a" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
+</button>
+
+<button id="tor" aria-label="Żółw — Frase del día"><span class="hola" lang="es">¡hola!</span>
+<svg viewBox="0 0 100 60"><ellipse cx="50" cy="56" rx="36" ry="4" fill="#9c7f5e" opacity=".3"/>
+<path d="M22 50 q-10 4-14 0 q6-8 16-6z" fill="#6fc2a6"/><path d="M70 50 q8 6 14 2 q-4-8-14-6z" fill="#6fc2a6"/>
+<g class="th"><circle cx="84" cy="36" r="10" fill="#7fd0b2"/><path d="M80 34 q3-4 6 0" fill="none" stroke="#1d1838" stroke-width="2" stroke-linecap="round"/><path d="M84 41 q3 2 6-1" fill="none" stroke="#1d1838" stroke-width="1.6" stroke-linecap="round"/><circle cx="90" cy="38" r="2.4" fill="#f59ab0" opacity=".8"/></g>
+<path d="M18 48 q2-34 34-34 q30 0 32 34z" fill="#2f8a6f"/>
+<path d="M18 48 q2-34 34-34 q30 0 32 34" fill="none" stroke="#24705a" stroke-width="2"/>
+<g fill="#5fb894" opacity=".9"><path d="M42 24 l10-4 10 4 0 10-10 4-10-4z"/><path d="M28 38 l8-3 6 4 0 7-14 0z"/><path d="M66 38 l8-3 6 5 0 6-14 0z"/></g>
+<path d="M30 22 q8-6 16-7" fill="none" stroke="#bfeadb" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+<path d="M16 48 h70" stroke="#e8d6a8" stroke-width="4" stroke-linecap="round"/></svg></button>
+<div id="veil"></div>
+<section id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+<div class="sh"><h2 id="shT">Dziś</h2>
+<a class="ib" href="https://calendar.google.com/calendar/r/week" target="_blank" rel="noopener" aria-label="Otwórz Kalendarz Google"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></a>
+<button class="ib" id="rf" aria-label="Odśwież"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
+<button class="ib" id="cl" aria-label="Zamknij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div id="body">
+<form id="add" class="add" autocomplete="off"><label for="nt">Zapisz, co masz zrobić</label>
+<input id="nt" placeholder="np. zadzwonić do Basi w sprawie targów" enterkeyhint="done">
+<div class="chips" id="dst" style="margin-top:10px"></div>
+<div class="when"><div class="chips" id="dch"></div><input type="date" id="nd" aria-label="Inny dzień"><input type="time" id="ntm" aria-label="Godzina przypomnienia (opcjonalnie)">
+<button class="save" id="sv">Zapisz</button></div><p class="m" id="addmsg" aria-live="polite"></p></form>
+<div id="list"><p class="empty">Ładuję…</p></div></div>
+</section>
+<section id="es" role="dialog" aria-label="Hiszpański na dziś" aria-hidden="true">
+<div class="k"><span id="esc">Frase del día</span><button id="esx" aria-label="Zamknij">Zamknij</button></div>
+<p class="sp" id="est" lang="es"></p><p class="src" id="esa"></p>
+<div class="pl" id="esp" hidden></div>
+<div class="row2"><button class="pill" id="esv">Pokaż tłumaczenie</button><button class="pill" id="ess">Posłuchaj</button><button class="pill" id="esn">Następne</button></div>
+</section>
+<section id="set" role="dialog" aria-modal="true" aria-labelledby="setT">
+<div class="sh"><h2 id="setT">Ustawienia</h2><button class="ib" id="setx" aria-label="Zamknij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div id="setb"></div></section>
+<div id="toast" role="status"><span id="tt"></span><button id="tu">Cofnij</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const DN=['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'];
+const MN=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+const nice=d=>DN[d.getDay()]+', '+d.getDate()+' '+MN[d.getMonth()];
+const parseDay=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const store={get(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- myśl na dziś ---------- */
+const Q=[
+['Jedynym sposobem, by wykonywać wspaniałą pracę, jest kochać to, co się robi.','Steve Jobs','praca'],
+['Twój czas jest ograniczony, nie marnuj go więc, żyjąc cudzym życiem.','Steve Jobs','życie'],
+['Nie da się połączyć kropek, patrząc w przyszłość. Można je połączyć tylko, patrząc wstecz.','Steve Jobs','życie'],
+['Design to nie tylko to, jak coś wygląda i jak się w dotyku czuje. Design to to, jak coś działa.','Steve Jobs','sztuka'],
+['Bądźcie głodni, bądźcie szaleni.','Steve Jobs (za Whole Earth Catalog)','motywacja'],
+['Prawdziwi artyści wypuszczają swoje dzieła w świat.','Steve Jobs','sztuka'],
+['Ktoś siedzi dziś w cieniu, bo dawno temu ktoś inny posadził drzewo.','Warren Buffett','życie'],
+['Cena jest tym, co płacisz. Wartość jest tym, co dostajesz.','Warren Buffett','praca'],
+['Najważniejszą inwestycją, jaką możesz zrobić, jest inwestycja w siebie.','Warren Buffett','motywacja'],
+['Budowanie reputacji zajmuje dwadzieścia lat, a zniszczenie jej pięć minut.','Warren Buffett','praca'],
+['Łańcuchy nawyku są zbyt lekkie, by je poczuć, dopóki nie staną się zbyt ciężkie, by je zerwać.','Warren Buffett (za Samuelem Johnsonem)','psychologia'],
+['To, jak spędzamy nasze dni, jest oczywiście tym, jak spędzamy nasze życie.','Annie Dillard','życie'],
+['Powiedz mi, co zamierzasz zrobić ze swoim jednym, dzikim i cennym życiem?','Mary Oliver','życie'],
+['Bądź cierpliwa wobec wszystkiego, co nierozwiązane w twoim sercu, i staraj się pokochać same pytania.','Rainer Maria Rilke','miłość'],
+['Pozwól, by wszystko ci się przydarzyło: piękno i groza. Po prostu idź dalej. Żadne uczucie nie jest ostateczne.','Rainer Maria Rilke','życie'],
+['Nic dwa razy się nie zdarza i nie zdarzy.','Wisława Szymborska','życie'],
+['Tyle wiemy o sobie, ile nas sprawdzono.','Wisława Szymborska','psychologia'],
+['Dobrze widzi się tylko sercem. Najważniejsze jest niewidoczne dla oczu.','Antoine de Saint-Exupéry','miłość'],
+['Doskonałość osiąga się nie wtedy, gdy nie ma już nic do dodania, lecz gdy nie można już nic odjąć.','Antoine de Saint-Exupéry','sztuka'],
+['Miłość jest działaniem, a nie biernym uczuciem.','Erich Fromm','miłość'],
+['Serce ma swoje racje, których rozum nie zna.','Blaise Pascal','miłość'],
+['Kto patrzy na zewnątrz, śni. Kto patrzy do wewnątrz, budzi się.','Carl Gustav Jung','psychologia'],
+['Kiedy nie możemy już zmienić sytuacji, stajemy przed wyzwaniem, by zmienić samych siebie.','Viktor Frankl','psychologia'],
+['Kto ma „po co” żyć, zniesie prawie każde „jak”.','Friedrich Nietzsche','motywacja'],
+['Nic w życiu nie jest tak ważne, jak ci się wydaje w chwili, gdy o tym myślisz.','Daniel Kahneman','psychologia'],
+['Wrażliwość jest miejscem narodzin innowacji, kreatywności i zmiany.','Brené Brown','psychologia'],
+['Odkładając życie na później, pozwalamy mu przemijać.','Seneka','życie'],
+['Mniej znaczy więcej.','Ludwig Mies van der Rohe','sztuka'],
+['Architektura to mądra, precyzyjna i wspaniała gra brył zestawionych w świetle.','Le Corbusier','sztuka'],
+['Nawet cegła chce być czymś.','Louis Kahn','sztuka'],
+['Jest 360 stopni, więc po co trzymać się tylko jednego?','Zaha Hadid','sztuka'],
+['Stopy, po co mi was trzeba, skoro mam skrzydła, by latać?','Frida Kahlo','motywacja'],
+['Odkryłam, że kolorem i kształtem mogę powiedzieć rzeczy, których nie umiem powiedzieć inaczej.','Georgia O’Keeffe','sztuka'],
+['Pamiętanie, że umrzesz, to najlepszy znany mi sposób, by nie wpaść w pułapkę myślenia, że masz coś do stracenia.','Steve Jobs','motywacja']];
+const doy=d=>Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
+let qi=(doy(new Date())*7)%Q.length;
+function quote(){const[t,a,c]=Q[qi%Q.length];$('qt').textContent='„'+t+'”';$('qa').textContent=a+' · '+c}
+$('q').onclick=()=>{$('q').classList.add('fade');setTimeout(()=>{qi++;quote();place();$('q').classList.remove('fade')},250)};
+quote();
+
+/* ---------- hiszpański ---------- */
+const ES=[
+['Caminante, no hay camino, se hace camino al andar.','Wędrowcze, nie ma drogi, drogę tworzy się, idąc.','Antonio Machado','poezja','caminante — wędrowiec · al andar — idąc'],
+['Es tan corto el amor, y es tan largo el olvido.','Tak krótka jest miłość, a tak długie zapomnienie.','Pablo Neruda, „Poema 20”','miłość','el olvido — zapomnienie'],
+['Quiero hacer contigo lo que la primavera hace con los cerezos.','Chcę zrobić z tobą to, co wiosna robi z wiśniami.','Pablo Neruda, „Poema 14”','miłość','la primavera — wiosna · los cerezos — wiśnie (drzewa)'],
+['Me gustas cuando callas porque estás como ausente.','Lubię, gdy milczysz, bo jesteś jakby nieobecna.','Pablo Neruda, „Poema 15”','miłość','callar — milczeć · ausente — nieobecny'],
+['Andábamos sin buscarnos, pero sabiendo que andábamos para encontrarnos.','Chodziliśmy, nie szukając się, ale wiedząc, że chodzimy, by się odnaleźć.','Julio Cortázar, „Gra w klasy”','miłość','buscar — szukać · encontrar — znaleźć'],
+['El amor se hace más grande y noble en la calamidad.','Miłość staje się większa i szlachetniejsza w nieszczęściu.','Gabriel García Márquez, „Miłość w czasach zarazy”','miłość','noble — szlachetny'],
+['La vida no es la que uno vivió, sino la que uno recuerda y cómo la recuerda para contarla.','Życie to nie to, które się przeżyło, lecz to, które się pamięta, i to, jak się je pamięta, by o nim opowiedzieć.','Gabriel García Márquez, „Żyć, żeby opowiadać”','życie','recordar — pamiętać · contar — opowiadać'],
+['Escribo para que mis amigos me quieran más.','Piszę, żeby przyjaciele bardziej mnie kochali.','Gabriel García Márquez','sztuka','querer — kochać, chcieć'],
+['Verde que te quiero verde.','Zielona, kocham cię, zielona.','Federico García Lorca, „Romance sonámbulo”','poezja','verde — zielony'],
+['Lo esencial es invisible a los ojos.','Najważniejsze jest niewidoczne dla oczu.','„El principito” (Mały Książę)','miłość','los ojos — oczy'],
+['El que lee mucho y anda mucho, ve mucho y sabe mucho.','Kto dużo czyta i dużo chodzi, wiele widzi i wiele wie.','Miguel de Cervantes, „Don Kichot”','życie','leer — czytać · saber — wiedzieć'],
+['Toda la vida es sueño, y los sueños, sueños son.','Całe życie jest snem, a sny są snami.','Pedro Calderón de la Barca, „Życie jest snem”','życie','el sueño — sen, marzenie'],
+['Yo soy yo y mi circunstancia.','Jestem sobą i moimi okolicznościami.','José Ortega y Gasset','psychologia','la circunstancia — okoliczność'],
+['Despacito y buena letra.','Powoli i starannie.','Antonio Machado','motywacja','despacito — powolutku'],
+['Pies, ¿para qué los quiero si tengo alas para volar?','Stopy, po co mi was trzeba, skoro mam skrzydła, by latać?','Frida Kahlo','sztuka','las alas — skrzydła · volar — latać'],
+['Bésame mucho, como si fuera esta noche la última vez.','Całuj mnie mocno, jakby ta noc była ostatnim razem.','Consuelo Velázquez, „Bésame mucho”','miłość','besar — całować · la última vez — ostatni raz'],
+['Poco a poco se va lejos.','Krok po kroku zachodzi się daleko.','przysłowie','motywacja','poco a poco — po trochu · lejos — daleko'],
+['No hay mal que por bien no venga.','Nie ma tego złego, co by na dobre nie wyszło.','przysłowie','życie','el mal — zło · el bien — dobro'],
+['Dime con quién andas y te diré quién eres.','Powiedz mi, z kim się zadajesz, a powiem ci, kim jesteś.','przysłowie','psychologia','dime — powiedz mi'],
+['Más vale tarde que nunca.','Lepiej późno niż wcale.','przysłowie','motywacja','tarde — późno · nunca — nigdy'],
+['Hoy es un buen día para empezar.','Dziś jest dobry dzień, żeby zacząć.','na co dzień','motywacja','empezar — zaczynać'],
+['Te echo de menos.','Tęsknię za tobą.','na co dzień','miłość','echar de menos — tęsknić'],
+['¿Tomamos un café en la terraza?','Napijemy się kawy na tarasie?','na co dzień','na co dzień','tomar — pić, brać · la terraza — taras'],
+['Tengo ganas de ver el mar.','Mam ochotę zobaczyć morze.','na co dzień','na co dzień','tener ganas de — mieć ochotę na'],
+['Me encanta cómo entra la luz por la ventana.','Uwielbiam to, jak światło wpada przez okno.','na co dzień','sztuka','me encanta — uwielbiam · la luz — światło'],
+['Estoy orgullosa de lo que he construido.','Jestem dumna z tego, co zbudowałam.','na co dzień','motywacja','orgullosa — dumna · construir — budować'],
+['Contigo todo es más bonito.','Z tobą wszystko jest piękniejsze.','na co dzień','miłość','contigo — z tobą'],
+['Hay que vivir despacio para ver lo bonito.','Trzeba żyć powoli, żeby widzieć to, co piękne.','na co dzień','życie','despacio — powoli · lo bonito — to, co piękne']];
+let ei=(doy(new Date())*5)%ES.length;
+function esShow(){const[sp,pl,src,cat,voc]=ES[ei%ES.length];$('est').textContent=sp;$('esa').textContent=src;$('esc').textContent='Frase del día · '+cat;
+  $('esp').innerHTML=esc(pl)+'<p class="voc">'+esc(voc).replace(/^([^—]+)/,'<b>$1</b>').replace(/ · ([^—]+)/g,' · <b>$1</b>')+'</p>';$('esp').hidden=true;$('esv').textContent='Pokaż tłumaczenie'}
+const esOpen=()=>{esShow();$('es').classList.add('on');$('es').setAttribute('aria-hidden','false');$('esv').focus()};
+const esClose=()=>{$('es').classList.remove('on');$('es').setAttribute('aria-hidden','true')};
+$('tor').onclick=esOpen;$('esx').onclick=esClose;
+$('esv').onclick=()=>{const h=$('esp').hidden;$('esp').hidden=!h;$('esv').textContent=h?'Ukryj tłumaczenie':'Pokaż tłumaczenie'};
+$('esn').onclick=()=>{ei++;esShow()};
+$('ess').onclick=()=>{try{const u=new SpeechSynthesisUtterance(ES[ei%ES.length][0]);u.lang='es-ES';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Ta przeglądarka nie umie czytać na głos')}};
+if(!('speechSynthesis' in window))$('ess').hidden=true;
+
+/* ---------- scene ---------- */
+function scene(){
+  const now=new Date(),h=now.getHours()+now.getMinutes()/60;
+  const ph=h<6||h>=21?['#070722','#2b2263']:h<9?['#8f7fd6','#f6c9d9']:h<17?['#5fb0d8','#d4eef3']:['#5b3f8f','#eea7c4'];
+  $('s1').setAttribute('stop-color',ph[0]);
+  const sea=h<6||h>=21?['#1d3f66','#0a1a33']:h>=19||h<7?['#2f6f93','#0f3550']:['#3a95a8','#0f4a5e'];$('sea1').setAttribute('stop-color',sea[0]);$('sea2').setAttribute('stop-color',sea[1]);$('s2').setAttribute('stop-color',ph[1]);
+  const night=h<6||h>=21, f=night?((h+24-21)%24)/9:(h-6)/15;
+  const x=night?300+40*f:40+320*f,y=night?318-36*Math.sin(Math.PI*f):372-140*Math.sin(Math.PI*f);
+  for(const id of['sun','sunG','crat']){$(id).setAttribute('transform',`translate(${x} ${y})`)}
+  $('sun').setAttribute('fill',night?'#ece6d6':'#fff3c4');$('sun').setAttribute('r',night?12:22);
+  $('sunG').setAttribute('r',night?34:70);$('sunG').style.opacity=night?.35:1;$('crat').style.opacity=night?1:0;
+  $('shade').style.opacity=night?0:h>=19||h<7?.25:.55;
+  $('lights').style.transition=$('stars').style.transition='opacity 2s';$('stars').style.opacity=night?1:h<7||h>20?.4:0;
+  $('lights').style.opacity=night?1:h>=19||h<7?.6:0;$('houses').style.opacity=night?0:h>=19||h<7?.4:.8;
+  document.body.classList.toggle('day',h>=8&&h<19);document.body.classList.toggle('night',h<6||h>=21);
+  $('hi').textContent=h>=5&&h<12?'Buenos días':h>=12&&h<20?'Buenas tardes':'Buenas noches';$('hi').lang='es';
+  $('date').textContent=nice(now);document.title='Wyspa — '+nice(now);
+}
+{let s='',r=7;const R=()=>(r=(r*9301+49297)%233280)/233280;
+  for(let i=0;i<230;i++){const x=R()*400,y=R()*440,mw=Math.abs((y-220)+(x-200)*Math.tan(32*Math.PI/180))<40;
+    if(!mw&&R()<.25)continue;const z=R(),rad=z>.97?1.7:z>.85?1.15:z>.5?.75:.45,tw=R()<.3;
+    s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}"${tw?` class="tw" style="animation-delay:${(R()*5).toFixed(2)}s;animation-duration:${(2.5+R()*3).toFixed(2)}s"`:''} opacity="${(.45+R()*.55).toFixed(2)}"${z>.985?' fill="#ffe7c4"':z>.96?' fill="#cfe2ff"':''}/>`}
+  $('sf').innerHTML=s;
+  const P=[[58,462],[66,460],[73,463],[96,459],[104,461],[112,458],[150,456],[158,458],[188,455],[196,457],[204,454],[214,456],[258,455],[266,453],[274,456],[300,456],[308,454],[340,457],[348,455],[356,458],[384,459],[392,461]];
+  $('houses').innerHTML=P.map(([x,y])=>`<rect x="${x-1.6}" y="${y-1.6}" width="3.2" height="2.6" rx=".4"/>`).join('');
+  $('lgl').innerHTML=P.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="url(#lg)"/><circle cx="${x}" cy="${y}" r=".9" fill="#ffe7a8" class="${i%4?'':'tw'}" style="animation-duration:${3+i%5}s"/>`).join('')}
+function place(){
+  const W=innerWidth,H=innerHeight,s=Math.max(W/400,H/700);
+  const w=Math.max(110,Math.min(190,75*s));
+  $('pet').style.width=w+'px';$('pet').style.bottom=(700-604)*s-w*0.06+'px';
+  const tw=w*0.78,ox=(W-400*s)/2;$('tor').style.width=tw+'px';$('tor').style.left=(ox+112*s-tw/2)+'px';$('tor').style.bottom=(700-630)*s+'px';
+  $('bub').style.bottom=(700-604)*s+w*0.62+'px';const br=W/2-w*0.18;$('bub').style.right=br+'px';$('bub').style.left='auto';$('bub').style.width=Math.min(230,W-br-14)+'px';
+  const peak=H-(700-284)*s, bub=H-((700-604)*s+w*0.62)-110, lim=Math.min(peak,bub)-14, bq=$('qt');
+  let f=18;bq.style.fontSize=f+'px';
+  while($('q').getBoundingClientRect().bottom>lim&&f>13){f--;bq.style.fontSize=f+'px'}
+}
+addEventListener('resize',place);place();try{document.fonts.ready.then(place)}catch(e){}scene();setInterval(scene,60000);
+
+/* ---------- ustawienia i konta ---------- */
+const DEFAULT_CID='';
+const API='https://app.asana.com/api/1.0',GM='https://gmail.googleapis.com/gmail/v1/users/me',CAL='https://www.googleapis.com/calendar/v3';
+const SCOPES='https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/calendar.events';
+const TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||'Europe/Warsaw';
+const CFG={cid:store.get('wd.cid','')||DEFAULT_CID,asana:store.get('wd.asana','')};
+let accts=store.get('wd.accts',[]);           /* [{email,aliases,token,exp}] */
+let names=store.get('wd.names',{});           /* adres -> nazwa skrzynki */
+let fwdSeen=store.get('wd.fwd',[]);           /* adresy przekierowanych skrzynek */
+let hidden=store.get('wyspa.mailsDone',{});
+let mbf=store.get('wyspa.box','all');
+let tasks=null,mails=null,events=null,bdays=[],err={},synced=null,wsid=store.get('wd.ws',null);
+const COLORS=['#6b4fd8','#c2558a','#2f6fb3','#21877a','#a8731b','#8a85a8'];
+const saveAccts=()=>store.set('wd.accts',accts.map(({email,aliases,token,exp})=>({email,aliases,token,exp})));
+const live=a=>a.token&&a.exp>Date.now();
+const asleep=()=>accts.filter(a=>!live(a));
+const norm=x=>{let a=String(x||'').toLowerCase();const m=/<([^>]+)>/.exec(a);if(m)a=m[1];a=a.trim();const[u,d]=a.split('@');return d==='gmail.com'||d==='googlemail.com'?u.replace(/\./g,'')+'@gmail.com':a};
+const ownSet=()=>new Set(accts.flatMap(a=>[a.email,...(a.aliases||[])]).map(norm));
+const dec=s=>{const t=document.createElement('textarea');t.innerHTML=String(s||'');return t.value};
+
+function gtoken(hint,prompt){return new Promise((res,rej)=>{
+  if(!CFG.cid)return rej({msg:'Brakuje identyfikatora klienta Google — wpisz go w ustawieniach.'});
+  if(!(window.google&&google.accounts&&google.accounts.oauth2))return rej({msg:'Logowanie Google jeszcze się ładuje. Spróbuj za chwilę.'});
+  const c=google.accounts.oauth2.initTokenClient({client_id:CFG.cid,scope:SCOPES,hint:hint||undefined,
+    callback:r=>r&&r.access_token?res(r):rej({msg:'Google nie dał dostępu ('+(r&&r.error||'?')+').'}),
+    error_callback:e=>rej({msg:e&&e.type==='popup_closed'?'Okienko Google zostało zamknięte.':'Okienko Google nie mogło się otworzyć.'})});
+  c.requestAccessToken({prompt:prompt??''});})}
+async function gapi(a,url,opt={}){
+  const r=await fetch(url,{...opt,headers:{Authorization:'Bearer '+a.token,'Content-Type':'application/json',...(opt.headers||{})}});
+  if(r.status===401){a.exp=0;saveAccts();throw{code:'auth'}}
+  if(!r.ok)throw{code:r.status};return r.status===204?{}:r.json()}
+async function addAccount(){
+  try{const r=await gtoken('','select_account consent');const a={token:r.access_token,exp:Date.now()+((r.expires_in||3600)-90)*1e3};
+    const p=await gapi(a,GM+'/profile');a.email=String(p.emailAddress||'').toLowerCase();a.aliases=[];
+    try{const sa=await gapi(a,GM+'/settings/sendAs');a.aliases=(sa.sendAs||[]).map(x=>String(x.sendAsEmail||'').toLowerCase()).filter(x=>x&&x!==a.email)}catch(e){}
+    const i=accts.findIndex(x=>x.email===a.email);if(i>=0)accts[i]=a;else accts.push(a);saveAccts();toast('Połączono: '+a.email);settings();loadAll()}
+  catch(e){toast(e.msg||'Nie udało się połączyć konta.')}}
+async function wake(a){try{const r=await gtoken(a.email,'');a.token=r.access_token;a.exp=Date.now()+((r.expires_in||3600)-90)*1e3;saveAccts();loadAll();settings()}
+  catch(e){toast(e.msg||'Nie udało się obudzić konta.')}}
+
+/* ---------- Gmail ---------- */
+async function pool(xs,n,fn){const out=[];let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<xs.length){const j=i++;try{out[j]=await fn(xs[j])}catch(e){if(e&&e.code==='auth')throw e;out[j]=null}}}));return out}
+const H=(m,n)=>{const h=(m.payload&&m.payload.headers||[]).find(x=>x.name.toLowerCase()===n.toLowerCase());return h?h.value:''};
+async function gmailFor(a){
+  const q=encodeURIComponent('in:inbox newer_than:10d -category:promotions -category:social -category:updates -category:forums');
+  const L=await gapi(a,`${GM}/threads?maxResults=40&q=${q}`);
+  const hs=['From','To','Cc','Subject','Message-ID','X-Forwarded-For'].map(h=>'metadataHeaders='+h).join('&');
+  const th=await pool((L.threads||[]).map(t=>t.id),6,id=>gapi(a,`${GM}/threads/${id}?format=metadata&${hs}`));
+  const own=ownSet(),out=[];
+  for(const t of th){if(!t)continue;const ms=(t.messages||[]).filter(m=>!(m.labelIds||[]).includes('DRAFT'));if(!ms.length)continue;
+    ms.sort((x,y)=>Number(x.internalDate)-Number(y.internalDate));const last=ms[ms.length-1];
+    if((last.labelIds||[]).includes('SENT')||own.has(norm(H(last,'From'))))continue;
+    const fw=(H(last,'X-Forwarded-For').split(/[\s,]+/)[0]||'').toLowerCase();
+    out.push({id:t.id,k:a.email+':'+t.id+':'+last.id,acct:a.email,from:H(last,'From'),subj:H(last,'Subject')||'(bez tematu)',snip:dec(last.snippet),
+      date:Number(last.internalDate),to:H(last,'To'),cc:H(last,'Cc'),mid:H(last,'Message-ID'),fwd:fw&&!own.has(norm(fw))?fw:fw&&norm(fw)!==norm(a.email)?fw:'',
+      url:`https://mail.google.com/mail/?authuser=${encodeURIComponent(a.email)}#all/${t.id}`})}
+  return out}
+function boxAddr(m){return m.fwd||m.acct}
+function boxes(){const seen=[];for(const a of accts)seen.push(a.email);for(const f of fwdSeen)if(!seen.includes(f))seen.push(f);
+  for(const m of mails||[]){const b=boxAddr(m);if(!seen.includes(b))seen.push(b)}
+  return seen.map((a,i)=>{const ac=accts.find(x=>x.email===a);return{a,n:names[a]||a,c:COLORS[i%COLORS.length],also:ac?ac.aliases||[]:[]}})}
+
+/* ---------- Kalendarz ---------- */
+async function calFor(a){const t0=new Date();t0.setHours(0,0,0,0);
+  const r=await gapi(a,`${CAL}/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=250&timeMin=${encodeURIComponent(t0.toISOString())}&timeMax=${encodeURIComponent(addD(t0,32).toISOString())}`);
+  return(r.items||[]).filter(e=>e.status!=='cancelled')}
+const isBday=e=>e.eventType==='birthday'||/🎂|urodzin|birthday/i.test(e.summary||'');
+const eday=e=>e.start&&e.start.dateTime?key(new Date(e.start.dateTime)):e.start&&e.start.date||null;
+const etime=e=>{if(!(e.start&&e.start.dateTime))return'';const d=new Date(e.start.dateTime);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const bname=e=>String(e.summary||'').replace(/🎂|urodziny:?|birthday/gi,'').trim()||'ktoś bliski';
+
+/* ---------- Asana ---------- */
+async function asana(path,opt={}){const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+CFG.asana,'Content-Type':'application/json'}});
+  if(r.status===401)throw{msg:'nie przyjęła klucza — sprawdź go w ustawieniach'};if(!r.ok)throw{msg:'chwilowo nie odpowiada'};return r.json()}
+async function loadAsana(){if(!wsid){const me=await asana('/users/me?opt_fields=workspaces');wsid=me.data.workspaces[0].gid;store.set('wd.ws',wsid)}
+  const r=await asana(`/tasks?assignee=me&workspace=${wsid}&completed_since=now&limit=100&opt_fields=name,due_on,due_at,completed,projects.name,permalink_url`);
+  tasks=(r.data||[]).filter(t=>!t.completed)}
+
+/* ---------- ładowanie ---------- */
+let loading=false;
+async function loadAll(){if(loading)return;loading=true;$('rf').classList.add('spin');
+  const jobs=[];
+  if(CFG.asana)jobs.push(loadAsana().then(()=>{err.a=null},e=>{err.a=e.msg||'chwilowo nie odpowiada'}));
+  const L=accts.filter(live);
+  if(L.length){jobs.push((async()=>{const all=[];for(const a of L){try{all.push(...await gmailFor(a))}catch(e){if(e.code!=='auth')err.g='chwilowo nie odpowiada'}}
+      const byMid=new Map();for(const m of all){const k=m.mid||m.k,o=byMid.get(k);if(!o||(m.acct===boxAddr(m)))byMid.set(k,m)}
+      mails=[...byMid.values()].sort((x,y)=>y.date-x.date);
+      for(const m of mails)if(m.fwd&&!fwdSeen.includes(m.fwd))fwdSeen.push(m.fwd);store.set('wd.fwd',fwdSeen);err.g=null})());
+    jobs.push(calFor(L[0]).then(ev=>{events=ev.filter(e=>!isBday(e));bdays=ev.filter(isBday);err.c=null},e=>{err.c='chwilowo nie odpowiada'}))}
+  await Promise.all(jobs);synced=new Date();loading=false;$('rf').classList.remove('spin');render()}
+
+/* ---------- render ---------- */
+const CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+const okUrl=u=>/^https:\/\//.test(u||'')?u:null;
+function tday(t){return t.due_at?key(new Date(t.due_at)):t.due_on||null}
+function ttime(t){if(!t.due_at)return'';const d=new Date(t.due_at);return pad(d.getHours())+':'+pad(d.getMinutes())}
+function proj(t){return(t.projects||[]).map(p=>p.name).filter(Boolean).slice(0,2).join(' · ')}
+function trow(t,label,extra){const u=okUrl(t.permalink_url);
+  return`<div class="row"><div class="t${label.length>5?' s':''}">${esc(label)}</div>
+  <div><div class="n">${esc((t.name||'').trim())}</div><div class="m">${esc(proj(t)||'Asana')}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">otwórz</a>`:''}</div></div>
+  <div class="acts">${extra?`<button class="pill" data-tm="${esc(t.gid)}">Na jutro</button>`:''}<button class="ck" data-done="${esc(t.gid)}" aria-label="Zrobione: ${esc(t.name)}">${CK}</button></div></div>`}
+function erow(e){const u=okUrl(e.htmlLink),tm=etime(e);
+  return`<div class="row cal"><div class="t${tm?'':' s'}">${esc(tm||'cały dzień')}</div>
+  <div><div class="n">${esc(e.summary||'(bez tytułu)')}</div><div class="m">Kalendarz${e.location?' · '+esc(e.location):''}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">otwórz</a>`:''}</div></div><div></div></div>`}
+function mail(x){const s=String(x||'');const r=/<([^>]+)>/.exec(s);return(r?r[1]:s).trim().toLowerCase()}
+function who(m){const mt=/^\s*"?([^"<]+?)"?\s*</.exec(m.from);return(mt?mt[1]:mail(m.from))||'ktoś'}
+function mrow(m){const tk=key(new Date()),d=new Date(m.date),ok=!isNaN(d),yk=key(addD(new Date(),-1));
+  const lb=ok?(key(d)===tk?'dziś':key(d)===yk?'wczoraj':d.getDate()+'.'+pad(d.getMonth()+1)):'',hr=ok?pad(d.getHours())+':'+pad(d.getMinutes()):'';
+  const e=mail(m.from),w=who(m);
+  return`<div class="row mail"><div class="t${lb.length>5?' s':''}">${esc(lb)}<small class="hr">${esc(hr)}</small></div><div><div class="n">${esc(w)}${e&&e!==w.toLowerCase()?` <span class="em">${esc(e)}</span>`:''}</div><div class="m">${esc(m.subj)}${m.snip?' — '+esc(m.snip.slice(0,110)):''}</div>
+  <div class="m"><a href="${esc(m.url)}" target="_blank" rel="noopener">Otwórz w Gmailu</a></div></div>
+  <div class="acts"><button class="ck" data-mail="${esc(m.k)}" aria-label="Odpisane">${CK}</button></div></div>`}
+function nextBd(e){const d=eday(e);return d}
+function render(){
+  const today=new Date(),tk=key(today),wk=key(addD(today,7));
+  const T=tasks||[],E=events||[];
+  const td=T.filter(t=>tday(t)===tk),ed=E.filter(e=>eday(e)===tk);
+  const plan=[...td.map(t=>({s:t.due_at?ttime(t):'~',h:trow(t,ttime(t)||'w ciągu dnia')})),...ed.map(e=>({s:etime(e)||' ',h:erow(e)}))].sort((a,b)=>a.s.localeCompare(b.s));
+  const od=T.filter(t=>tday(t)&&tday(t)<tk).sort((a,b)=>tday(b).localeCompare(tday(a)));
+  const nod=T.filter(t=>!tday(t));
+  const ml=(mails||[]).filter(m=>!hidden[m.k]);
+  const bdT=bdays.filter(e=>eday(e)===tk),bdN=bdays.filter(e=>eday(e)>tk);
+  let h='';
+  const sl=asleep();
+  if(!accts.length&&!CFG.asana)h+=`<div class="note">Witaj w Wyspie! Połącz swoje konto Google i Asanę w ustawieniach. <button class="pill" data-set="1">Otwórz ustawienia</button></div>`;
+  if(sl.length)h+=`<div class="note">Kanarek drzemie przy ${sl.length===1?'skrzynce':'skrzynkach'}: ${sl.map(a=>`<button class="pill" data-wake="${esc(a.email)}">Obudź ${esc(a.email)}</button>`).join(' ')}</div>`;
+  if(bdT.length)h+=`<div class="note bd">🎂 Dziś urodziny: <b>${bdT.map(e=>esc(bname(e))).join(', ')}</b>. Złóż życzenia!</div>`;
+  h+=`<h3>Plan dnia<span>${plan.length||''}</span></h3>`;
+  if(err.a)h+=`<p class="empty">Asana ${esc(err.a)}.</p>`;
+  h+=plan.length?plan.map(x=>x.h).join(''):'<p class="empty">Na dziś nic w planie. Ocean jest spokojny.</p>';
+  h+=`<h3>Do odpisania<span>${ml.length||''}</span></h3>`;
+  if(!accts.length)h+='<p class="empty">Połącz konto Google w ustawieniach.</p>';
+  else if(mails===null)h+='<p class="empty">Zaglądam do skrzynek…</p>';
+  else{const B=boxes(),cnt=b=>ml.filter(m=>boxAddr(m)===b.a).length;
+    if(mbf!=='all'&&!B.some(b=>b.a===mbf))mbf='all';
+    h+='<div class="chips">'+[`<button class="chip" data-box="all" aria-pressed="${mbf==='all'}">Wszystkie · ${ml.length}</button>`,
+      ...B.map(b=>`<button class="chip" data-box="${esc(b.a)}" aria-pressed="${mbf===b.a}"><i class="dot" style="background:${b.c}"></i>${esc(b.n)} · ${cnt(b)}</button>`)].join('')+'</div>';
+    for(const b of B){if(mbf!=='all'&&mbf!==b.a)continue;
+      h+=`<p class="mb"><i class="dot" style="background:${b.c}"></i>${esc(b.n)} <span class="m">${esc([b.a,...b.also].join(' · '))}</span></p>`;
+      h+=`<p class="m" style="margin:2px 0 0 17px"><a href="${esc('https://mail.google.com/mail/?authuser='+encodeURIComponent(b.a))}" target="_blank" rel="noopener">Otwórz tę skrzynkę w Gmailu</a></p>`;
+      const xs=ml.filter(m=>boxAddr(m)===b.a);
+      h+=xs.length?xs.slice(0,25).map(mrow).join(''):'<p class="empty" style="padding-left:17px">Nic nowego do odpisania.</p>'}}
+  if(od.length)h+=`<details><summary><h3>Zaległe · ${od.length}</h3></summary>${od.map(t=>trow(t,(()=>{const d=parseDay(tday(t));return d.getDate()+'.'+pad(d.getMonth()+1)})(),1)).join('')}</details>`;
+  const nx=[...T.filter(t=>tday(t)>tk&&tday(t)<=wk).map(t=>({d:tday(t),s:t.due_at?ttime(t):'~',h:trow(t,ttime(t)||'')})),
+    ...E.filter(e=>eday(e)>tk&&eday(e)<=wk).map(e=>({d:eday(e),s:etime(e)||' ',h:erow(e)}))].sort((a,b)=>(a.d+a.s).localeCompare(b.d+b.s));
+  if(nx.length){h+='<h3>Następne dni</h3>';let last='';for(const x of nx){if(x.d!==last){h+=`<p class="m" style="margin:14px 0 0;font-weight:600">${esc(nice(parseDay(x.d)))}</p>`;last=x.d}h+=x.h}}
+  h+=`<h3>Urodziny<span>${bdN.length||''}</span></h3>`;
+  h+=bdN.length?bdN.slice(0,8).map(e=>{const d=parseDay(eday(e));return`<div class="row"><div class="t s">${d.getDate()} ${esc(MN[d.getMonth()].slice(0,3))}</div><div><div class="n">🎂 ${esc(bname(e))}</div><div class="m">${esc(DN[d.getDay()])}</div></div><div></div></div>`}).join(''):'<p class="empty">W tym miesiącu nikt nie ma urodzin.</p>';
+  h+=`<form class="add" id="bdf" autocomplete="off"><label for="bdn">Dodaj urodziny</label><div class="when" style="margin-top:0"><input id="bdn" placeholder="Imię, np. Basia" style="flex:1 1 160px"><input type="date" id="bdd" aria-label="Data urodzin"><button class="save">Dodaj</button></div><p class="m" style="margin:8px 2px 0">Co roku, z przypomnieniem dzień wcześniej o 9:00.</p></form>`;
+  if(nod.length)h+=`<details><summary><h3>Bez terminu · ${nod.length}</h3></summary>${nod.map(t=>trow(t,'')).join('')}</details>`;
+  if(synced)h+=`<p class="foot">Zsynchronizowano o ${pad(synced.getHours())}:${pad(synced.getMinutes())} · odświeża się co 10 minut</p>`;
+  $('list').innerHTML=h;
+  $('shT').textContent='Dziś, '+today.getDate()+' '+MN[today.getMonth()];
+  bubble(plan,ml,bdT,td);
+}
+function bubble(plan,ml,bdT,td){
+  const h=new Date().getHours();let s,sm='dotknij mnie';
+  if(!accts.length&&!CFG.asana){s='Cześć! Jestem Twoim kanarkiem.';sm='dotknij ⚙, żeby mnie połączyć'}
+  else if(asleep().length&&!mails){s='Zdrzemnąłem się!';sm='dotknij mnie, zajrzę do poczty'}
+  else{const parts=[];if(plan.length)parts.push(plan.length+(plan.length===1?' sprawa':plan.length<5?' sprawy':' spraw'));
+    if(ml.length)parts.push(ml.length+(ml.length===1?' mail':ml.length<5?' maile':' maili'));
+    s=bdT.length?'🎂 Dziś urodziny ma '+bname(bdT[0])+'!':parts.length?'Hej! Dziś '+parts.join(' i ')+'.':h>=18?'Na dziś wszystko! Chodź na ocean.':'Lekki dzień! Masz chwilę dla siebie.';
+    const up=(events||[]).filter(e=>eday(e)===key(new Date())&&e.start.dateTime&&new Date(e.start.dateTime)>new Date())[0];
+    const ut=td.filter(t=>t.due_at&&new Date(t.due_at)>new Date())[0];
+    if(up)sm='o '+etime(up)+': '+String(up.summary||'').slice(0,28);else if(ut)sm='o '+ttime(ut)+': '+String(ut.name||'').trim().slice(0,28)}
+  $('bub').innerHTML=esc(s)+'<small>'+esc(sm)+'</small>'}
+
+/* ---------- akcje ---------- */
+let undo=null,tmr;
+function toast(msg,fn){$('tt').textContent=msg;undo=fn;$('tu').hidden=!fn;$('toast').classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>{$('toast').classList.remove('on');undo=null},5000)}
+$('tu').onclick=()=>{if(undo)undo();undo=null;$('toast').classList.remove('on')};
+async function updTask(gid,data,local,msg,rev){
+  const t=(tasks||[]).find(x=>x.gid===gid);if(!t)return;const before={...t};
+  Object.assign(t,local);if(local.completed)tasks=tasks.filter(x=>x.gid!==gid);render();
+  const back=()=>{tasks=tasks.filter(x=>x.gid!==gid);tasks.push(before);render()};
+  try{await asana('/tasks/'+gid,{method:'PUT',body:JSON.stringify({data})});
+    toast(msg,async()=>{try{await asana('/tasks/'+gid,{method:'PUT',body:JSON.stringify({data:rev})});back()}catch(e){toast('Nie udało się cofnąć')}})}
+  catch(e){back();toast('Asana '+(e.msg||'nie odpowiada'))}}
+$('body').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.done)updTask(b.dataset.done,{completed:true},{completed:true},'Zrobione! Kanarek jest dumny.',{completed:false});
+  if(b.dataset.tm){const t=tasks.find(x=>x.gid===b.dataset.tm),tm=key(addD(new Date(),1));updTask(b.dataset.tm,{due_on:tm},{due_on:tm,due_at:null},'Przeniesione na jutro.',{due_on:t.due_on})}
+  if(b.dataset.box){mbf=b.dataset.box;store.set('wyspa.box',mbf);render()}
+  if(b.dataset.wake){const a=accts.find(x=>x.email===b.dataset.wake);if(a)wake(a)}
+  if(b.dataset.set)openSet();
+  if(b.dataset.mail){const k=b.dataset.mail;hidden[k]=Date.now();store.set('wyspa.mailsDone',hidden);render();
+    toast('Odhaczone.',()=>{delete hidden[k];store.set('wyspa.mailsDone',hidden);render()})}
+});
+$('body').addEventListener('submit',async e=>{if(e.target.id!=='bdf')return;e.preventDefault();
+  const n=$('bdn').value.trim(),d=$('bdd').value,a=accts.find(live);if(!n||!d)return toast('Wpisz imię i datę.');if(!a)return toast('Najpierw obudź konto Google.');
+  try{await gapi(a,`${CAL}/calendars/primary/events`,{method:'POST',body:JSON.stringify({summary:'🎂 '+n,start:{date:d},end:{date:key(addD(parseDay(d),1))},
+      recurrence:['RRULE:FREQ=YEARLY'],transparency:'transparent',reminders:{useDefault:false,overrides:[{method:'popup',minutes:900}]}})});
+    toast('Zapisane! Przypomnę o urodzinach: '+n);loadAll()}catch(err){toast('Nie udało się zapisać w Kalendarzu.')}});
+const open=()=>{document.body.classList.add('open');$('cl').focus()};
+const close=()=>{document.body.classList.remove('open');$('pet').focus()};
+$('pet').onclick=()=>{const sl=asleep();if(sl.length&&CFG.cid)wake(sl[0]);open()};
+$('cl').onclick=close;$('veil').onclick=()=>{close();closeSet()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){close();closeSet();esClose()}});
+if(location.hash==='#plan')open();
+
+/* ---------- notatki ---------- */
+let nday=key(new Date()),dest=store.get('wd.dest','cal');
+function dchips(){const t=new Date();let h='';
+  for(let i=0;i<7;i++){const d=addD(t,i),k=key(d);const lb=i===0?'Dziś':i===1?'Jutro':DN[d.getDay()].slice(0,3)+' '+d.getDate();
+    h+=`<button type="button" class="chip" data-day="${k}" aria-pressed="${nday===k}">${esc(lb)}</button>`}
+  $('dch').innerHTML=h;$('nd').value=nday;
+  $('dst').innerHTML=[['cal','Kalendarz · z przypomnieniem'],['asana','Asana']].map(([v,l])=>`<button type="button" class="chip" data-dest="${v}" aria-pressed="${dest===v}">${l}</button>`).join('')}
+dchips();
+$('dch').onclick=e=>{const b=e.target.closest('[data-day]');if(b){nday=b.dataset.day;dchips()}};
+$('dst').onclick=e=>{const b=e.target.closest('[data-dest]');if(b){dest=b.dataset.dest;store.set('wd.dest',dest);dchips()}};
+$('nd').onchange=()=>{if($('nd').value){nday=$('nd').value;dchips()}};
+const lt=d=>key(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes())+':00';
+$('add').onsubmit=async e=>{e.preventDefault();
+  const name=$('nt').value.trim(),tm=$('ntm').value,day=nday;if(!name)return $('nt').focus();
+  $('sv').disabled=true;$('addmsg').textContent='Zapisuję…';
+  try{if(dest==='asana'){if(!CFG.asana)throw{msg:'Najpierw wpisz klucz Asany w ustawieniach.'};
+      if(!wsid)await loadAsana();const data={name,assignee:'me',workspace:wsid};if(tm)data.due_at=new Date(day+'T'+tm).toISOString();else data.due_on=day;
+      const r=await asana('/tasks',{method:'POST',body:JSON.stringify({data})});(tasks=tasks||[]).push(r.data)}
+    else{const a=accts.find(live);if(!a)throw{msg:'Najpierw połącz lub obudź konto Google.'};
+      const body={summary:name,reminders:tm?{useDefault:false,overrides:[{method:'popup',minutes:15}]}:{useDefault:true}};
+      if(tm){const s=new Date(day+'T'+tm);body.start={dateTime:lt(s),timeZone:TZ};body.end={dateTime:lt(new Date(s.getTime()+30*6e4)),timeZone:TZ}}
+      else{body.start={date:day};body.end={date:key(addD(parseDay(day),1))}}
+      const ev=await gapi(a,`${CAL}/calendars/primary/events`,{method:'POST',body:JSON.stringify(body)});(events=events||[]).push(ev)}
+    render();$('addmsg').textContent=`Zapisane ${dest==='asana'?'w Asanie':'w Kalendarzu'} na ${nice(parseDay(day))}${tm?', '+tm:''}.${dest==='cal'&&tm?' Przypomnę 15 minut wcześniej.':''}`;
+    $('nt').value='';$('ntm').value=''}
+  catch(er){$('addmsg').textContent=er.msg||'Nie udało się zapisać. Tekst został w polu — spróbuj za chwilę.'}
+  $('sv').disabled=false};
+
+/* ---------- ustawienia ---------- */
+let instEv=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;settings()});
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+function settings(){
+  const B=accts.length||fwdSeen.length?boxes():[];
+  $('setb').innerHTML=`
+  ${instEv&&!standalone()?'<div class="note">Zainstaluj Wyspę jako aplikację — kanarek pojawi się na ekranie głównym. <button class="save" id="inst" style="margin-top:10px">Zainstaluj aplikację</button></div>':''}
+  <h3>Konta Google</h3>
+  ${accts.map(a=>`<div class="row"><div class="t s">${live(a)?'aktywne':'drzemie'}</div><div><div class="n">${esc(a.email)}</div><div class="m">${esc((a.aliases||[]).join(' · '))}</div></div>
+    <div class="acts">${live(a)?'':`<button class="pill" data-wake="${esc(a.email)}">Obudź</button>`}<button class="pill" data-rm="${esc(a.email)}">Usuń</button></div></div>`).join('')||'<p class="empty">Brak połączonych kont.</p>'}
+  <button class="save" id="addacc" style="margin:10px 0 0">Połącz konto Google</button>
+  <p class="m" style="margin-top:8px">Pierwsze konto daje też Kalendarz (plan dnia, notatki i urodziny). Google wylogowuje aplikację co godzinę — wtedy kanarek „drzemie” i budzisz go jednym dotknięciem.</p>
+  <h3>Asana</h3>
+  <form id="asf" class="add" style="margin-top:0" autocomplete="off"><label for="ask">Osobisty klucz Asany${CFG.asana?' (zapisany)':''}</label>
+  <input id="ask" type="password" placeholder="${CFG.asana?'••••••••••••':'wklej klucz z Asany'}"><div class="when"><button class="save">Zapisz klucz</button>${CFG.asana?'<button type="button" class="pill" id="asrm">Usuń klucz</button>':''}</div></form>
+  ${B.length?'<h3>Nazwy skrzynek</h3>'+B.map(b=>`<div class="row" style="grid-template-columns:minmax(0,1fr)"><label class="m" for="nm-${esc(b.a)}">${esc(b.a)}</label><input class="inp" id="nm-${esc(b.a)}" data-nm="${esc(b.a)}" value="${esc(names[b.a]||'')}" placeholder="np. Designes Studio"></div>`).join(''):''}
+  <details style="margin-top:22px"><summary><h3>Zaawansowane</h3></summary>
+  <form id="cidf" class="add" autocomplete="off"><label for="cid">Identyfikator klienta Google (Client ID)</label><input id="cid" value="${esc(CFG.cid)}" placeholder="…apps.googleusercontent.com"><div class="when"><button class="save">Zapisz</button></div></form></details>
+  <p class="foot">Klucze i dane zostają tylko na tym telefonie.</p>`;
+}
+$('setb').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='addacc')addAccount();
+  if(b.id==='inst'&&instEv){instEv.prompt();await instEv.userChoice;instEv=null;settings()}
+  if(b.id==='asrm'){CFG.asana='';store.set('wd.asana','');tasks=null;settings();render()}
+  if(b.dataset.wake){const a=accts.find(x=>x.email===b.dataset.wake);if(a)wake(a)}
+  if(b.dataset.rm){accts=accts.filter(x=>x.email!==b.dataset.rm);saveAccts();mails=(mails||[]).filter(m=>m.acct!==b.dataset.rm);settings();render()}});
+$('setb').addEventListener('submit',e=>{e.preventDefault();
+  if(e.target.id==='asf'){const v=$('ask').value.trim();if(!v)return;CFG.asana=v;store.set('wd.asana',v);wsid=null;store.set('wd.ws',null);toast('Klucz Asany zapisany.');settings();loadAll()}
+  if(e.target.id==='cidf'){CFG.cid=$('cid').value.trim();store.set('wd.cid',CFG.cid);toast('Zapisane.')}});
+$('setb').addEventListener('change',e=>{const a=e.target.dataset.nm;if(a===undefined)return;const v=e.target.value.trim();if(v)names[a]=v;else delete names[a];store.set('wd.names',names);render()});
+const openSet=()=>{settings();document.body.classList.add('set');$('setx').focus()};
+const closeSet=()=>document.body.classList.remove('set');
+$('gear').onclick=openSet;$('setx').onclick=closeSet;
+
+$('rf').onclick=loadAll;
+render();settings();
+if(!accts.length&&!CFG.asana)setTimeout(openSet,900);
+addEventListener('load',()=>loadAll());
+setInterval(()=>{if(document.visibilityState==='visible')loadAll()},600000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&synced&&Date.now()-synced>300000)loadAll()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
