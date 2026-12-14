@@ -75,7 +75,7 @@ body.night .hearts{animation-duration:11s}
 #bub small{display:block;color:#5b5680;font-size:13px;margin-top:3px}
 @keyframes float{50%{transform:translateY(-3px)}}
 body.night #waves{opacity:.55}.wv{animation:bob 6s ease-in-out infinite alternate}
-@keyframes bob{from{transform:translateX(-4px);opacity:.25}to{transform:translateX(4px);opacity:.75}}
+@keyframes bob{from{transform:translateX(-3px);opacity:.22}to{transform:translateX(3px);opacity:.5}}
 @keyframes bob{50%{transform:translateY(-4px) rotate(-1.5deg)}}
 @keyframes hop{40%{transform:translateY(-18px)}}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
@@ -391,9 +391,9 @@ function scene(){
       if(!(i%5===2&&k))gl+=`<circle cx="${wx+1}" cy="${top+2.2}" r="4.4" fill="url(#lg)"/>`}});
   $('houses').innerHTML=hs;$('lights').innerHTML=gl;
   let wv='';const WR=(()=>{let q=7;return()=>(q=(q*16807)%2147483647)/2147483647})();
-  for(let y=478;y<700;y+=11){const n=6+Math.round((y-470)/40);for(let k=0;k<n;k++){const x=(k+WR())*(420/n)-10,yy=y+WR()*6;
-    if(yy>590&&yy<648&&x>30&&x<370)continue;const l=8+WR()*10,o=(.35+WR()*.45).toFixed(2);
-    wv+=`<path class="wv" style="animation-delay:-${(WR()*6).toFixed(1)}s;animation-duration:${(5+WR()*4).toFixed(1)}s" d="M${x.toFixed(1)} ${yy.toFixed(1)} q${(l/4).toFixed(1)} -${(l/6).toFixed(1)} ${(l/2).toFixed(1)} 0 t${(l/2).toFixed(1)} 0" stroke-width="${yy<520?1:1.4}" opacity="${o}"/>`}}
+  for(let y=480;y<700;y+=17){const n=3+Math.round((y-470)/80);for(let k=0;k<n;k++){const x=(k+WR())*(420/n)-10,yy=y+WR()*6;
+    if(yy>590&&yy<648&&x>30&&x<370)continue;const l=26+WR()*22,o=(.35+WR()*.45).toFixed(2);
+    wv+=`<path class="wv" style="animation-delay:-${(WR()*6).toFixed(1)}s;animation-duration:${(10+WR()*6).toFixed(1)}s" d="M${x.toFixed(1)} ${yy.toFixed(1)} q${(l/2).toFixed(1)} -${(l/14).toFixed(1)} ${l.toFixed(1)} 0" stroke-width="${yy<520?.9:1.2}" opacity="${o}"/>`}}
   $('waves').innerHTML=wv}
 function place(){
   const W=innerWidth,H=innerHeight,s=Math.max(W/400,H/700);
