@@ -52,10 +52,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tw{animation:tw 4s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}
 .shoot{opacity:0;animation:shoot 11s linear infinite;stroke-dasharray:80;stroke-dashoffset:80}.shoot.b{animation-delay:6s;animation-duration:17s}
 @keyframes shoot{0%,93%{opacity:0;stroke-dashoffset:80}95%{opacity:1}100%{opacity:0;stroke-dashoffset:-80}}
+.hw{fill:#f6f1ea;transition:fill 2s}.hr2{fill:#d98b6a;transition:fill 2s}.win{fill:#7a6fa6;transition:fill 2s}
+body.dusk .hw{fill:#b9aed8}body.dusk .win{fill:#ffd98a}body.dusk .win.off{fill:#6b5f98}
+body.night .hw{fill:#3f3574}body.night .hr2{fill:#5a3f6e}body.night .win{fill:#ffd98a}body.night .win.off{fill:#2d2558}
 #tor .th{animation:peek 6s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 50%}
 @keyframes peek{0%,70%,100%{transform:translateX(0)}78%,90%{transform:translateX(3px) rotate(-6deg)}}
 body.day #pet svg{animation-duration:1.8s}body.day .wing{animation-duration:2.6s}
-body.night .hearts{animation:none}body.night #pet svg{animation-duration:4.5s}
+.f-joy,.f-sleep{display:none}
+body.night .f-day{display:none}body.night .f-sleep{display:inline}
+#pet:hover .f-day,#pet:hover .f-sleep,#pet.joy .f-day,#pet.joy .f-sleep{display:none}
+#pet:hover .f-joy,#pet.joy .f-joy{display:inline}
+#pet:hover .hearts,#pet.joy .hearts{animation-duration:2.4s}
+body.night .hearts{animation-duration:11s}
+.zz text{animation:zz 4s ease-in-out infinite;opacity:0}.zz text:nth-child(2){animation-delay:.6s}.zz text:nth-child(3){animation-delay:1.2s}
+@keyframes zz{0%,100%{opacity:0;transform:translateY(3px)}30%,70%{opacity:.9;transform:none}}body.night #pet svg{animation-duration:4.5s}
 .eye{animation:blink 5s infinite;transform-origin:center;transform-box:fill-box}
 .wing{animation:wave 4s ease-in-out infinite;transform-origin:85% 20%;transform-box:fill-box}
 @keyframes wave{0%,60%,100%{transform:rotate(0)}68%,84%{transform:rotate(-28deg)}76%,92%{transform:rotate(-12deg)}}
@@ -80,7 +90,8 @@ body.night .hearts{animation:none}body.night #pet svg{animation-duration:4.5s}
 #es .pl{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:16px}
 #es .pl[hidden]{display:none}
 #es .voc{font-size:13px;color:var(--mut);margin-top:6px}#es .voc b{color:var(--vi);font-weight:600}
-#es .row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#es .row2{display:flex;justify-content:space-between;gap:8px;margin-top:14px}#es .ib{width:48px;height:48px;color:var(--ink)}#es .ib.sm{width:36px;height:36px;border:0;background:none;color:var(--mut)}
+#es .tx{font:italic 500 16px Jost,sans-serif}#es .tx[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #gear{position:fixed;top:calc(env(safe-area-inset-top) + 16px);right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:2}
 #gear svg{width:20px;height:20px}
 .top h1{padding-right:56px}
@@ -167,8 +178,7 @@ a.ib{color:inherit;text-decoration:none}
 <path d="M248 470 L280 436 L294 444 L314 420 L330 436 L350 424 L372 446 L392 438 L420 452 L420 470Z" fill="#584b89"/>
 <path d="M40 470 Q70 452 120 456 Q170 448 220 452 Q280 446 330 455 Q380 450 420 460 L420 474 L40 474Z" fill="#4f4383"/>
 <path d="M44 468 Q120 460 200 462 Q300 458 420 466" stroke="#7d71b0" stroke-width="1.4" fill="none" opacity=".6"/>
-<g id="houses" fill="#efe9fb" opacity=".8"></g>
-<g id="lights"><defs><radialGradient id="lg"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs><g id="lgl"></g></g>
+<defs><radialGradient id="lg"><stop offset="0" stop-color="#ffd98a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs><g id="houses"></g><g id="lights"></g>
 <rect y="466" width="400" height="240" fill="url(#sea)"/>
 <g opacity=".35" fill="#bfeaf0"><use href="#wv" class="wave" y="480"/><use href="#wv" class="wave b" y="520" x="-30" opacity=".6"/></g>
 <ellipse cx="200" cy="640" rx="170" ry="34" fill="#0c3f50" opacity=".5"/>
@@ -194,8 +204,14 @@ a.ib{color:inherit;text-decoration:none}
 <circle cx="78" cy="38" r="24" fill="#f6cf3a"/>
 <path d="M70 18 q4-12 12-10 q-2 6-4 10z" fill="#e2b326"/>
 <circle cx="88" cy="47" r="6" fill="#f59ab0" opacity=".85"/>
-<g class="eye"><circle cx="84" cy="36" r="4.4" fill="#1d1838"/><circle cx="85.7" cy="34.3" r="1.6" fill="#fff"/><circle cx="82.6" cy="37.8" r=".7" fill="#fff" opacity=".7"/></g>
-<path d="M98 38.5 L112 42.5 L98 46.5Z" fill="#f0a046"/><path d="M98 46.5 q3 2.6 7 .6" fill="none" stroke="#c9803a" stroke-width="1.6" stroke-linecap="round"/>
+<g class="f-day"><g class="eye"><circle cx="84" cy="36" r="4.4" fill="#1d1838"/><circle cx="85.7" cy="34.3" r="1.6" fill="#fff"/><circle cx="82.6" cy="37.8" r=".7" fill="#fff" opacity=".7"/></g>
+<path d="M95 47.5 q5 4.2 10.5 .2" fill="none" stroke="#c9803a" stroke-width="1.8" stroke-linecap="round"/></g>
+<g class="f-joy"><path d="M78.5 37.5 q5.5-7 11 0" fill="none" stroke="#1d1838" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M98 45 L110 45.5 Q106 53 98 50Z" fill="#e0822e"/><path d="M99.5 47.5 q4 2.6 7 .4" fill="#f37ea0"/></g>
+<g class="f-sleep"><path d="M78.5 35.5 q5.5 5.5 11 0" fill="none" stroke="#1d1838" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M96 47.5 q4 2.8 8 .2" fill="none" stroke="#c9803a" stroke-width="1.6" stroke-linecap="round"/>
+<g class="zz" fill="#fff" font-family="Jost,sans-serif" font-style="italic"><text x="100" y="24" font-size="9">z</text><text x="107" y="15" font-size="11">z</text><text x="115" y="5" font-size="13">z</text></g></g>
+<path d="M98 38.5 L112 42.5 L98 46.5Z" fill="#f0a046"/>
 <g class="hearts" fill="#f37ea0"><path d="M100 14c-2-4-8-2-6 2l6 6 6-6c2-4-4-6-6-2z"/><path d="M112 4c-1.4-2.8-5.6-1.4-4.2 1.4l4.2 4.2 4.2-4.2c1.4-2.8-2.8-4.2-4.2-1.4z" opacity=".7"/></g>
 <path d="M50 98 v6 m-4 0 h8 M68 98 v6 m-4 0 h8" stroke="#c9803a" stroke-width="2.4" stroke-linecap="round"/>
 </svg>
@@ -204,7 +220,7 @@ a.ib{color:inherit;text-decoration:none}
 <button id="tor" aria-label="Żółw — Frase del día"><span class="hola" lang="es">¡hola!</span>
 <svg viewBox="0 0 100 60"><ellipse cx="50" cy="56" rx="36" ry="4" fill="#9c7f5e" opacity=".3"/>
 <path d="M22 50 q-10 4-14 0 q6-8 16-6z" fill="#6fc2a6"/><path d="M70 50 q8 6 14 2 q-4-8-14-6z" fill="#6fc2a6"/>
-<g class="th"><circle cx="84" cy="36" r="10" fill="#7fd0b2"/><path d="M80 34 q3-4 6 0" fill="none" stroke="#1d1838" stroke-width="2" stroke-linecap="round"/><path d="M84 41 q3 2 6-1" fill="none" stroke="#1d1838" stroke-width="1.6" stroke-linecap="round"/><circle cx="90" cy="38" r="2.4" fill="#f59ab0" opacity=".8"/></g>
+<g class="th"><circle cx="84" cy="35" r="11" fill="#7fd0b2"/><circle cx="85" cy="32" r="2.6" fill="#1d1838"/><circle cx="86" cy="31" r=".9" fill="#fff"/><path d="M82 39.5 q4.5 4 9 -.5" fill="none" stroke="#1d1838" stroke-width="1.7" stroke-linecap="round"/><circle cx="91.5" cy="36.5" r="2.6" fill="#f59ab0" opacity=".85"/></g>
 <path d="M18 48 q2-34 34-34 q30 0 32 34z" fill="#2f8a6f"/>
 <path d="M18 48 q2-34 34-34 q30 0 32 34" fill="none" stroke="#24705a" stroke-width="2"/>
 <g fill="#5fb894" opacity=".9"><path d="M42 24 l10-4 10 4 0 10-10 4-10-4z"/><path d="M28 38 l8-3 6 4 0 7-14 0z"/><path d="M66 38 l8-3 6 5 0 6-14 0z"/></g>
@@ -225,10 +241,13 @@ a.ib{color:inherit;text-decoration:none}
 <div id="list"><p class="empty">Ładuję…</p></div></div>
 </section>
 <section id="es" role="dialog" aria-label="Hiszpański na dziś" aria-hidden="true">
-<div class="k"><span id="esc">Frase del día</span><button id="esx" aria-label="Zamknij">Zamknij</button></div>
+<div class="k"><span id="esc">frase del día</span><button class="ib sm" id="esx" aria-label="Zamknij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
 <p class="sp" id="est" lang="es"></p><p class="src" id="esa"></p>
 <div class="pl" id="esp" hidden></div>
-<div class="row2"><button class="pill" id="esv">Pokaż tłumaczenie</button><button class="pill" id="ess">Posłuchaj</button><button class="pill" id="esn">Następne</button></div>
+<div class="row2"><button class="ib" id="esb2" aria-label="Poprzednia fraza"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="ib tx" id="esv" aria-label="Tłumaczenie na polski" aria-pressed="false">pl</button>
+<button class="ib" id="ess" aria-label="Posłuchaj po hiszpańsku"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+<button class="ib" id="esn" aria-label="Następna fraza"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </section>
 <section id="set" role="dialog" aria-modal="true" aria-labelledby="setT">
 <div class="sh"><h2 id="setT">Ustawienia</h2><button class="ib" id="setx" aria-label="Zamknij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -287,7 +306,9 @@ const Q=[
 const doy=d=>Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
 let qi=(doy(new Date())*7)%Q.length;
 function quote(){const[t,a,c]=Q[qi%Q.length];$('qt').textContent='„'+t+'”';$('qa').textContent=a+' · '+c}
-$('q').onclick=()=>{$('q').classList.add('fade');setTimeout(()=>{qi++;quote();place();$('q').classList.remove('fade')},250)};
+const qgo=d=>{$('q').classList.add('fade');setTimeout(()=>{qi=(qi+d+Q.length)%Q.length;quote();place();$('q').classList.remove('fade')},250)};
+let qx=null;$('q').addEventListener('pointerdown',e=>{qx=e.clientX});
+$('q').onclick=e=>{const dx=qx===null?0:e.clientX-qx;qx=null;qgo(dx>40?-1:1)};
 quote();
 
 /* ---------- hiszpański ---------- */
@@ -321,14 +342,22 @@ const ES=[
 ['Contigo todo es más bonito.','Z tobą wszystko jest piękniejsze.','na co dzień','miłość','contigo — z tobą'],
 ['Hay que vivir despacio para ver lo bonito.','Trzeba żyć powoli, żeby widzieć to, co piękne.','na co dzień','życie','despacio — powoli · lo bonito — to, co piękne']];
 let ei=(doy(new Date())*5)%ES.length;
-function esShow(){const[sp,pl,src,cat,voc]=ES[ei%ES.length];$('est').textContent=sp;$('esa').textContent=src;$('esc').textContent='Frase del día · '+cat;
-  $('esp').innerHTML=esc(pl)+'<p class="voc">'+esc(voc).replace(/^([^—]+)/,'<b>$1</b>').replace(/ · ([^—]+)/g,' · <b>$1</b>')+'</p>';$('esp').hidden=true;$('esv').textContent='Pokaż tłumaczenie'}
+function esShow(){const[sp,pl,src,cat,voc]=ES[ei%ES.length];$('est').textContent=sp;$('esa').textContent=src;$('esc').textContent='frase del día · '+cat;
+  $('esp').innerHTML=esc(pl)+'<p class="voc">'+esc(voc).replace(/^([^—]+)/,'<b>$1</b>').replace(/ · ([^—]+)/g,' · <b>$1</b>')+'</p>';$('esp').hidden=true;$('esv').setAttribute('aria-pressed','false')}
 const esOpen=()=>{esShow();$('es').classList.add('on');$('es').setAttribute('aria-hidden','false');$('esv').focus()};
 const esClose=()=>{$('es').classList.remove('on');$('es').setAttribute('aria-hidden','true')};
 $('tor').onclick=esOpen;$('esx').onclick=esClose;
-$('esv').onclick=()=>{const h=$('esp').hidden;$('esp').hidden=!h;$('esv').textContent=h?'Ukryj tłumaczenie':'Pokaż tłumaczenie'};
+$('esv').onclick=()=>{const h=$('esp').hidden;$('esp').hidden=!h;$('esv').setAttribute('aria-pressed',String(h))};
+$('esb2').onclick=()=>{ei=(ei-1+ES.length)%ES.length;esShow()};
 $('esn').onclick=()=>{ei++;esShow()};
-$('ess').onclick=()=>{try{const u=new SpeechSynthesisUtterance(ES[ei%ES.length][0]);u.lang='es-ES';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Ta przeglądarka nie umie czytać na głos')}};
+addEventListener('keydown',e=>{if(!$('es').classList.contains('on'))return;if(e.key==='ArrowRight')$('esn').click();if(e.key==='ArrowLeft')$('esb2').click()});
+let esVoice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices()||[];const sc=v=>{const l=(v.lang||'').toLowerCase().replace('_','-');let p=l==='es-es'?100:l.startsWith('es-')?60:l==='es'?50:0;
+    if(!p)return 0;if(/google|natural|neural|premium|enhanced/i.test(v.name))p+=20;if(/m[oó]nica|jorge|elvira|alvaro|lucia|sergio|paulina/i.test(v.name))p+=10;if(v.localService===false)p+=3;return p};
+  esVoice=vs.map(v=>[sc(v),v]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1])[0]||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+$('ess').onclick=()=>{try{pickVoice();if(!esVoice){toast('Brak hiszpańskiego głosu w telefonie — patrz wskazówka niżej');$('esp').hidden=false;$('esp').insertAdjacentHTML('beforeend','<p class="voc">Android: Ustawienia → Ułatwienia dostępu → Zamiana tekstu na mowę → Usługi mowy Google → Zainstaluj dane głosowe → Español (España).</p>');return}
+  const u=new SpeechSynthesisUtterance(ES[ei%ES.length][0]);u.voice=esVoice;u.lang=esVoice.lang||'es-ES';u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Ta przeglądarka nie umie czytać na głos')}};
 if(!('speechSynthesis' in window))$('ess').hidden=true;
 
 /* ---------- scene ---------- */
@@ -338,13 +367,13 @@ function scene(){
   $('s1').setAttribute('stop-color',ph[0]);
   const sea=h<6||h>=21?['#1d3f66','#0a1a33']:h>=19||h<7?['#2f6f93','#0f3550']:['#3a95a8','#0f4a5e'];$('sea1').setAttribute('stop-color',sea[0]);$('sea2').setAttribute('stop-color',sea[1]);$('s2').setAttribute('stop-color',ph[1]);
   const night=h<6||h>=21, f=night?((h+24-21)%24)/9:(h-6)/15;
-  const x=night?300+40*f:40+320*f,y=night?318-36*Math.sin(Math.PI*f):372-140*Math.sin(Math.PI*f);
+  const x=night?300+40*f:30+340*f,y=night?318-36*Math.sin(Math.PI*f):445-220*Math.sin(Math.PI*f);
   for(const id of['sun','sunG','crat']){$(id).setAttribute('transform',`translate(${x} ${y})`)}
-  $('sun').setAttribute('fill',night?'#ece6d6':'#fff3c4');$('sun').setAttribute('r',night?12:22);
+  $('sun').setAttribute('fill',night?'#ece6d6':Math.sin(Math.PI*f)<.45?'#ffcf96':'#fff3c4');$('sun').setAttribute('r',night?12:22);
   $('sunG').setAttribute('r',night?34:70);$('sunG').style.opacity=night?.35:1;$('crat').style.opacity=night?1:0;
   $('shade').style.opacity=night?0:h>=19||h<7?.25:.55;
   $('lights').style.transition=$('stars').style.transition='opacity 2s';$('stars').style.opacity=night?1:h<7||h>20?.4:0;
-  $('lights').style.opacity=night?1:h>=19||h<7?.6:0;$('houses').style.opacity=night?0:h>=19||h<7?.4:.8;
+  const dusk=!night&&(h>=19||h<7.5);$('lights').style.opacity=night?1:dusk?.5:0;document.body.classList.toggle('dusk',dusk);
   document.body.classList.toggle('day',h>=8&&h<19);document.body.classList.toggle('night',h<6||h>=21);
   $('hi').textContent=h>=5&&h<12?'Buenos días':h>=12&&h<20?'Buenas tardes':'Buenas noches';$('hi').lang='es';
   $('date').textContent=nice(now);document.title='Wyspa — '+nice(now);
@@ -355,8 +384,11 @@ function scene(){
     s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}"${tw?` class="tw" style="animation-delay:${(R()*5).toFixed(2)}s;animation-duration:${(2.5+R()*3).toFixed(2)}s"`:''} opacity="${(.45+R()*.55).toFixed(2)}"${z>.985?' fill="#ffe7c4"':z>.96?' fill="#cfe2ff"':''}/>`}
   $('sf').innerHTML=s;
   const P=[[58,462],[66,460],[73,463],[96,459],[104,461],[112,458],[150,456],[158,458],[188,455],[196,457],[204,454],[214,456],[258,455],[266,453],[274,456],[300,456],[308,454],[340,457],[348,455],[356,458],[384,459],[392,461]];
-  $('houses').innerHTML=P.map(([x,y])=>`<rect x="${x-1.6}" y="${y-1.6}" width="3.2" height="2.6" rx=".4"/>`).join('');
-  $('lgl').innerHTML=P.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="url(#lg)"/><circle cx="${x}" cy="${y}" r=".9" fill="#ffe7a8" class="${i%4?'':'tw'}" style="animation-duration:${3+i%5}s"/>`).join('')}
+  let hs='',gl='';P.forEach(([x,y],i)=>{const w=6+(i*7%4),hh=4.2+(i*5%3),roof=i%3===1,top=y+1-hh;
+    hs+=`<rect class="hw" x="${x-w/2}" y="${top}" width="${w}" height="${hh}"/>`+(roof?`<path class="hr2" d="M${x-w/2-.6} ${top} L${x} ${top-2.4} L${x+w/2+.6} ${top}Z"/>`:'');
+    const nw=w>7?2:1;for(let k=0;k<nw;k++){const wx=nw===1?x-1:x-w/4-1+k*w/2;hs+=`<rect class="win${i%5===2&&k?' off':''}" x="${wx}" y="${top+1.2}" width="2" height="2" rx=".3"/>`;
+      if(!(i%5===2&&k))gl+=`<circle cx="${wx+1}" cy="${top+2.2}" r="4.4" fill="url(#lg)"/>`}});
+  $('houses').innerHTML=hs;$('lights').innerHTML=gl}
 function place(){
   const W=innerWidth,H=innerHeight,s=Math.max(W/400,H/700);
   const w=Math.max(110,Math.min(190,75*s));
@@ -533,7 +565,7 @@ function bubble(plan,ml,bdT,td){
     s=bdT.length?'🎂 Dziś urodziny ma '+bname(bdT[0])+'!':parts.length?'Hej! Dziś '+parts.join(' i ')+'.':h>=18?'Na dziś wszystko! Chodź na ocean.':'Lekki dzień! Masz chwilę dla siebie.';
     const up=(events||[]).filter(e=>eday(e)===key(new Date())&&e.start.dateTime&&new Date(e.start.dateTime)>new Date())[0];
     const ut=td.filter(t=>t.due_at&&new Date(t.due_at)>new Date())[0];
-    if(up)sm='o '+etime(up)+': '+String(up.summary||'').slice(0,28);else if(ut)sm='o '+ttime(ut)+': '+String(ut.name||'').trim().slice(0,28)}
+    if(up)sm='Kalendarz · o '+etime(up)+': '+String(up.summary||'').slice(0,24);else if(ut)sm='Asana · o '+ttime(ut)+': '+String(ut.name||'').trim().slice(0,26)}
   $('bub').innerHTML=esc(s)+'<small>'+esc(sm)+'</small>'}
 
 /* ---------- akcje ---------- */
@@ -564,6 +596,7 @@ $('body').addEventListener('submit',async e=>{if(e.target.id!=='bdf')return;e.pr
     toast('Zapisane! Przypomnę o urodzinach: '+n);loadAll()}catch(err){toast('Nie udało się zapisać w Kalendarzu.')}});
 const open=()=>{document.body.classList.add('open');$('cl').focus()};
 const close=()=>{document.body.classList.remove('open');$('pet').focus()};
+$('pet').addEventListener('pointerdown',()=>{$('pet').classList.add('joy');clearTimeout(window.__j);window.__j=setTimeout(()=>$('pet').classList.remove('joy'),1600)});
 $('pet').onclick=()=>{const sl=asleep();if(sl.length&&CFG.cid)wake(sl[0]);open()};
 $('cl').onclick=close;$('veil').onclick=()=>{close();closeSet()};
 addEventListener('keydown',e=>{if(e.key==='Escape'){close();closeSet();esClose()}});
