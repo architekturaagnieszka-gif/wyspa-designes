@@ -740,12 +740,12 @@ function settings(){
   <form id="asf" class="add" style="margin-top:0" autocomplete="off"><label for="ask">Osobisty klucz Asany${CFG.asana?' (zapisany)':''}</label>
   <input id="ask" type="password" placeholder="${CFG.asana?'••••••••••••':'wklej klucz z Asany'}"><div class="when"><button class="save">Zapisz klucz</button>${CFG.asana?'<button type="button" class="pill" id="asrm">Usuń klucz</button>':''}</div></form>
   ${B.length?'<h3>Nazwy skrzynek</h3>'+B.map(b=>`<div class="row" style="grid-template-columns:minmax(0,1fr)"><label class="m" for="nm-${esc(b.a)}">${esc(b.a)}</label><input class="inp" id="nm-${esc(b.a)}" data-nm="${esc(b.a)}" value="${esc(names[b.a]||'')}" placeholder="np. Designes Studio"></div>`).join(''):''}
-  <details style="margin-top:22px"><summary><h3>Zaawansowane</h3></summary>
+  <details style="margin-top:22px"${CFG.cid?"":" open"}><summary><h3>Zaawansowane</h3></summary>
   <form id="cidf" class="add" autocomplete="off"><label for="cid">Identyfikator klienta Google (Client ID)</label><input id="cid" value="${esc(CFG.cid)}" placeholder="…apps.googleusercontent.com"><div class="when"><button class="save">Zapisz</button></div></form></details>
   <p class="foot">Klucze i dane zostają tylko na tym telefonie.</p>`;
 }
 $('setb').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.id==='addacc')addAccount();
+  if(b.id==='addacc'){const f=$('cid');if(f&&f.value.trim()){CFG.cid=f.value.trim().replace(/^["']|["']$/g,'');store.set('wd.cid',CFG.cid)}addAccount()}
   if(b.id==='inst'&&instEv){instEv.prompt();await instEv.userChoice;instEv=null;settings()}
   if(b.id==='asrm'){CFG.asana='';store.set('wd.asana','');tasks=null;settings();render()}
   if(b.dataset.wake){const a=accts.find(x=>x.email===b.dataset.wake);if(a)wake(a)}
@@ -753,6 +753,7 @@ $('setb').addEventListener('click',async e=>{const b=e.target.closest('button');
 $('setb').addEventListener('submit',e=>{e.preventDefault();
   if(e.target.id==='asf'){const v=$('ask').value.trim();if(!v)return;CFG.asana=v;store.set('wd.asana',v);wsid=null;store.set('wd.ws',null);toast('Klucz Asany zapisany.');settings();loadAll()}
   if(e.target.id==='cidf'){CFG.cid=$('cid').value.trim();store.set('wd.cid',CFG.cid);toast('Zapisane.')}});
+$('setb').addEventListener('input',e=>{if(e.target.id!=='cid')return;CFG.cid=e.target.value.trim().replace(/^["']|["']$/g,'');store.set('wd.cid',CFG.cid)});
 $('setb').addEventListener('change',e=>{const a=e.target.dataset.nm;if(a===undefined)return;const v=e.target.value.trim();if(v)names[a]=v;else delete names[a];store.set('wd.names',names);render()});
 const openSet=()=>{settings();document.body.classList.add('set');$('setx').focus()};
 const closeSet=()=>document.body.classList.remove('set');
