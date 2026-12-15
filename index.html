@@ -623,7 +623,9 @@ function render(){
   if(bdT.length)h+=`<div class="note bd">🎂 Dziś urodziny: <b>${bdT.map(e=>esc(bname(e))).join(', ')}</b>. Złóż życzenia!</div>`;
   h+=`<h3>Plan dnia<span>${plan.length||''}</span></h3>`;
   if(err.a)h+=`<p class="empty">Asana ${esc(err.a)}.</p>`;
-  h+=plan.length?plan.map(x=>x.h).join(''):'<p class="empty">Na dziś nic w planie. Ocean jest spokojny.</p>';
+  h+=plan.length?plan.map(x=>x.h).join(''):(od.length||nod.length?'<p class="empty">Na dziś nic z terminem. Zadania z Asany są niżej.</p>':'<p class="empty">Na dziś nic w planie. Ocean jest spokojny.</p>');
+  if(od.length)h+=`<details open><summary><h3>Zaległe · ${od.length}</h3></summary>${od.map(t=>trow(t,(()=>{const d=parseDay(tday(t));return d.getDate()+'.'+pad(d.getMonth()+1)})(),1)).join('')}</details>`;
+  if(nod.length)h+=`<details><summary><h3>Bez terminu · ${nod.length}</h3></summary>${nod.map(t=>trow(t,'')).join('')}</details>`;
   h+=`<h3>Do odpisania<span>${ml.length||''}</span></h3>`;
   if(!accts.length)h+='<p class="empty">Połącz konto Google w ustawieniach.</p>';
   else if(mails===null)h+='<p class="empty">Zaglądam do skrzynek…</p>';
@@ -636,14 +638,12 @@ function render(){
       h+=`<p class="m" style="margin:2px 0 0 17px"><a href="${esc('https://mail.google.com/mail/?authuser='+encodeURIComponent(b.a))}" target="_blank" rel="noopener">Otwórz tę skrzynkę w Gmailu</a></p>`;
       const xs=ml.filter(m=>boxAddr(m)===b.a);
       h+=xs.length?xs.slice(0,25).map(mrow).join(''):'<p class="empty" style="padding-left:17px">Nic nowego do odpisania.</p>'}}
-  if(od.length)h+=`<details><summary><h3>Zaległe · ${od.length}</h3></summary>${od.map(t=>trow(t,(()=>{const d=parseDay(tday(t));return d.getDate()+'.'+pad(d.getMonth()+1)})(),1)).join('')}</details>`;
   const nx=[...T.filter(t=>tday(t)>tk&&tday(t)<=wk).map(t=>({d:tday(t),s:t.due_at?ttime(t):'~',h:trow(t,ttime(t)||'')})),
     ...E.filter(e=>eday(e)>tk&&eday(e)<=wk).map(e=>({d:eday(e),s:etime(e)||' ',h:erow(e)}))].sort((a,b)=>(a.d+a.s).localeCompare(b.d+b.s));
   if(nx.length){h+='<h3>Następne dni</h3>';let last='';for(const x of nx){if(x.d!==last){h+=`<p class="m" style="margin:14px 0 0;font-weight:600">${esc(nice(parseDay(x.d)))}</p>`;last=x.d}h+=x.h}}
   h+=`<h3>Urodziny<span>${bdN.length||''}</span></h3>`;
   h+=bdN.length?bdN.slice(0,8).map(e=>{const d=parseDay(eday(e));return`<div class="row"><div class="t s">${d.getDate()} ${esc(MN[d.getMonth()].slice(0,3))}</div><div><div class="n">🎂 ${esc(bname(e))}</div><div class="m">${esc(DN[d.getDay()])}</div></div><div></div></div>`}).join(''):'<p class="empty">W tym miesiącu nikt nie ma urodzin.</p>';
   h+=`<form class="add" id="bdf" autocomplete="off"><label for="bdn">Dodaj urodziny</label><div class="when" style="margin-top:0"><input id="bdn" placeholder="Imię, np. Basia" style="flex:1 1 160px"><input type="date" id="bdd" aria-label="Data urodzin"><button class="save">Dodaj</button></div><p class="m" style="margin:8px 2px 0">Co roku, z przypomnieniem dzień wcześniej o 9:00.</p></form>`;
-  if(nod.length)h+=`<details><summary><h3>Bez terminu · ${nod.length}</h3></summary>${nod.map(t=>trow(t,'')).join('')}</details>`;
   if(synced)h+=`<p class="foot">Zsynchronizowano o ${pad(synced.getHours())}:${pad(synced.getMinutes())} · odświeża się co 10 minut</p>`;
   $('list').innerHTML=h;
   $('shT').textContent='Dziś, '+today.getDate()+' '+MN[today.getMonth()];
