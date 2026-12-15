@@ -497,7 +497,7 @@ addEventListener('resize',place);place();try{document.fonts.ready.then(place)}ca
 /* ---------- ustawienia i konta ---------- */
 const DEFAULT_CID='405712325721-93k1muc05ps4ht7nch8d49utsved1e20.apps.googleusercontent.com';
 const API='https://app.asana.com/api/1.0',GM='https://gmail.googleapis.com/gmail/v1/users/me',CAL='https://www.googleapis.com/calendar/v3';
-const SCOPES='https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/calendar.events';
+const SCOPES='https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.calendarlist.readonly';
 const TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||'Europe/Warsaw';
 const CFG={cid:DEFAULT_CID||store.get('wd.cid',''),asana:store.get('wd.asana','')};
 let accts=store.get('wd.accts',[]);           /* [{email,aliases,token,exp}] */
@@ -558,8 +558,13 @@ function boxes(){const seen=[];for(const a of accts)seen.push(a.email);for(const
 
 /* ---------- Kalendarz ---------- */
 async function calFor(a){const t0=new Date();t0.setHours(0,0,0,0);
-  const r=await gapi(a,`${CAL}/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=250&timeMin=${encodeURIComponent(t0.toISOString())}&timeMax=${encodeURIComponent(addD(t0,32).toISOString())}`);
-  return(r.items||[]).filter(e=>e.status!=='cancelled')}
+  const q=`singleEvents=true&orderBy=startTime&maxResults=250&timeMin=${encodeURIComponent(t0.toISOString())}&timeMax=${encodeURIComponent(addD(t0,32).toISOString())}`;
+  let ids=['primary'];
+  try{const cl=await gapi(a,`${CAL}/users/me/calendarList?minAccessRole=reader&maxResults=50`);
+    const xs=(cl.items||[]).filter(c=>c.selected!==false&&!c.hidden).map(c=>c.id);if(xs.length)ids=xs.slice(0,12)}catch(e){if(e.code==='auth')throw e}
+  const out=[];for(const id of ids){try{const r=await gapi(a,`${CAL}/calendars/${encodeURIComponent(id)}/events?${q}`);
+    for(const e of r.items||[])if(e.status!=='cancelled')out.push({...e,_acct:a.email})}catch(e){if(e.code==='auth')throw e;if(id==='primary')throw e}}
+  return out}
 const isBday=e=>e.eventType==='birthday'||/🎂|urodzin|birthday/i.test(e.summary||'');
 const eday=e=>e.start&&e.start.dateTime?key(new Date(e.start.dateTime)):e.start&&e.start.date||null;
 const etime=e=>{if(!(e.start&&e.start.dateTime))return'';const d=new Date(e.start.dateTime);return pad(d.getHours())+':'+pad(d.getMinutes())};
@@ -582,7 +587,11 @@ async function loadAll(){if(loading)return;loading=true;$('rf').classList.add('s
       const byMid=new Map();for(const m of all){const k=m.mid||m.k,o=byMid.get(k);if(!o||(m.acct===boxAddr(m)))byMid.set(k,m)}
       mails=[...byMid.values()].sort((x,y)=>y.date-x.date);
       for(const m of mails)if(m.fwd&&!fwdSeen.includes(m.fwd))fwdSeen.push(m.fwd);store.set('wd.fwd',fwdSeen);err.g=null})());
-    jobs.push(calFor(L[0]).then(ev=>{events=ev.filter(e=>!isBday(e));bdays=ev.filter(isBday);err.c=null},e=>{err.c='chwilowo nie odpowiada'}))}
+    jobs.push((async()=>{const all=[];let ok=0;for(const a of L){try{all.push(...await calFor(a));ok++}catch(e){}}
+      if(!ok){err.c='chwilowo nie odpowiada';return}
+      const seen=new Set(),ev=all.filter(e=>{const k=(e.iCalUID||e.id)+'|'+(e.start&&(e.start.dateTime||e.start.date));if(seen.has(k))return false;seen.add(k);return true})
+        .sort((x,y)=>String(x.start.dateTime||x.start.date).localeCompare(String(y.start.dateTime||y.start.date)));
+      events=ev.filter(e=>!isBday(e));bdays=ev.filter(isBday);err.c=null})())}
   await Promise.all(jobs);synced=new Date();loading=false;$('rf').classList.remove('spin');render()}
 
 /* ---------- render ---------- */
@@ -623,6 +632,7 @@ function render(){
   if(bdT.length)h+=`<div class="note bd">🎂 Dziś urodziny: <b>${bdT.map(e=>esc(bname(e))).join(', ')}</b>. Złóż życzenia!</div>`;
   h+=`<h3>Plan dnia<span>${plan.length||''}</span></h3>`;
   if(err.a)h+=`<p class="empty">Asana ${esc(err.a)}.</p>`;
+  if(err.c)h+=`<p class="empty">Kalendarz ${esc(err.c)}.</p>`;
   h+=plan.length?plan.map(x=>x.h).join(''):(od.length||nod.length?'<p class="empty">Na dziś nic z terminem. Zadania z Asany są niżej.</p>':'<p class="empty">Na dziś nic w planie. Ocean jest spokojny.</p>');
   if(od.length)h+=`<details open><summary><h3>Zaległe · ${od.length}</h3></summary>${od.map(t=>trow(t,(()=>{const d=parseDay(tday(t));return d.getDate()+'.'+pad(d.getMonth()+1)})(),1)).join('')}</details>`;
   if(nod.length)h+=`<details><summary><h3>Bez terminu · ${nod.length}</h3></summary>${nod.map(t=>trow(t,'')).join('')}</details>`;
@@ -700,6 +710,8 @@ let nday=key(new Date()),dest=store.get('wd.dest','cal');
 function dchips(){const t=new Date();let h='';
   for(let i=0;i<7;i++){const d=addD(t,i),k=key(d);const lb=i===0?'Dziś':i===1?'Jutro':DN[d.getDay()].slice(0,3)+' '+d.getDate();
     h+=`<button type="button" class="chip" data-day="${k}" aria-pressed="${nday===k}">${esc(lb)}</button>`}
+  if(nday!==key(new Date())){const ev=(events||[]).filter(e=>eday(e)===nday),tk=(tasks||[]).filter(t=>tday(t)===nday),bd=bdays.filter(e=>eday(e)===nday);
+    h+=`<div style="flex-basis:100%;margin-top:6px">`+(ev.length||tk.length||bd.length?[...bd.map(e=>`<p class="m">🎂 ${esc(bname(e))}</p>`),...ev.map(e=>`<p class="m"><b>${esc(etime(e)||'cały dzień')}</b> · ${esc(e.summary||'(bez tytułu)')}</p>`),...tk.map(t=>`<p class="m"><b>Asana</b> · ${esc(t.name||'')}</p>`)].join(''):'<p class="m">Tego dnia nic jeszcze nie masz.</p>')+'</div>'}
   $('dch').innerHTML=h;$('nd').value=nday;
   $('dst').innerHTML=[['cal','Kalendarz · z przypomnieniem'],['asana','Asana']].map(([v,l])=>`<button type="button" class="chip" data-dest="${v}" aria-pressed="${dest===v}">${l}</button>`).join('')}
 dchips();
