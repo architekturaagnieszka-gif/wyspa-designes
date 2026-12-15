@@ -495,11 +495,11 @@ function place(){
 addEventListener('resize',place);place();try{document.fonts.ready.then(place)}catch(e){}scene();setInterval(scene,60000);
 
 /* ---------- ustawienia i konta ---------- */
-const DEFAULT_CID='';
+const DEFAULT_CID='405712325721-93k1muc05ps4ht7nch8d49utsved1e20.apps.googleusercontent.com';
 const API='https://app.asana.com/api/1.0',GM='https://gmail.googleapis.com/gmail/v1/users/me',CAL='https://www.googleapis.com/calendar/v3';
 const SCOPES='https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/calendar.events';
 const TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||'Europe/Warsaw';
-const CFG={cid:store.get('wd.cid','')||DEFAULT_CID,asana:store.get('wd.asana','')};
+const CFG={cid:DEFAULT_CID||store.get('wd.cid',''),asana:store.get('wd.asana','')};
 let accts=store.get('wd.accts',[]);           /* [{email,aliases,token,exp}] */
 let names=store.get('wd.names',{});           /* adres -> nazwa skrzynki */
 let fwdSeen=store.get('wd.fwd',[]);           /* adresy przekierowanych skrzynek */
